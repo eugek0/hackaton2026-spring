@@ -1,0 +1,23 @@
+.emptyState {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+    padding: 24px;
+}
+
+.emptyTitle {
+    font-size: 18px;
+    font-weight: 600;
+    opacity: 0.8;
+}
+
+.snippets-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+}

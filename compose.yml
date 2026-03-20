@@ -1,0 +1,6 @@
+services:
+  client:
+    image: ${REGISTRY_URL}/${REGISTRY_REPO}:latest
+    env_file: .production.env
+    ports:
+      - "3000:80"

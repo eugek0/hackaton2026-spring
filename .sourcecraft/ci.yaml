@@ -1,0 +1,98 @@
+on:
+  push:
+    - workflows: ["deploy"]
+      filter:
+        branches: ["main"]
+
+workflows:
+  deploy:
+    env:
+      REGISTRY_URL: ${{ secrets.REGISTRY_URL }}
+      REGISTRY_REPO: ${{ secrets.REGISTRY_REPO }}
+      REGISTRY_USER: ${{ secrets.REGISTRY_USER }}
+      REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+      SSH_HOST: ${{ secrets.SSH_HOST }}
+      SSH_USER: ${{ secrets.SSH_USER }}
+      SSH_KEY: ${{ secrets.SSH_KEY }}
+      DEPLOY_DIR: ${{ secrets.DEPLOY_DIR }}
+      VITE_SERVER_BASE_URL: ${{ secrets.VITE_SERVER_BASE_URL }}
+    tasks:
+      - name: docker-build-and-push
+        cubes:
+          - name: setup-buildx
+            action: docker/setup-buildx-action@v3.11.1
+
+          - name: docker-login
+            action: docker/login-action@v3
+            with:
+              registry: ${{ secrets.REGISTRY_URL }}
+              username: ${{ secrets.REGISTRY_USER }}
+              password: ${{ secrets.REGISTRY_TOKEN }}
+
+          - name: build-and-push
+            action: docker/build-push-action@v6.18.0
+            with:
+              context: .
+              file: Dockerfile
+              platforms: linux/amd64
+              tags: |
+                ${{ secrets.REGISTRY_URL }}/${{ secrets.REGISTRY_REPO }}:latest
+              build-args: |
+                VITE_SERVER_BASE_URL=${{ secrets.VITE_SERVER_BASE_URL }}
+              push: true
+
+      - name: deploy
+        needs: ["docker-build-and-push"]
+        cubes:
+          - name: ssh-connect
+            action: appleboy/ssh-action@v1.2.0
+            with:
+              host: ${{ secrets.SSH_HOST }}
+              username: ${{ secrets.SSH_USER }}
+              key: ${{ secrets.SSH_KEY }}
+              script: |
+                mkdir -p "${{ secrets.DEPLOY_DIR }}"
+
+          - name: upload-compose-configs
+            action: appleboy/scp-action@v0.1.7
+            with:
+              host: ${{ secrets.SSH_HOST }}
+              username: ${{ secrets.SSH_USER }}
+              key: ${{ secrets.SSH_KEY }}
+              source: compose.yml
+              target: ${{ secrets.DEPLOY_DIR }}/
+              debug: true
+
+          - name: deploy
+            action: appleboy/ssh-action@v1.2.0
+            with:
+              host: ${{ secrets.SSH_HOST }}
+              username: ${{ secrets.SSH_USER }}
+              key: ${{ secrets.SSH_KEY }}
+              script: |
+                set -e 
+                  DEPLOY_DIR="${{ secrets.DEPLOY_DIR }}"
+                  REGISTRY_URL="${{ secrets.REGISTRY_URL }}"
+                  REGISTRY_REPO="${{ secrets.REGISTRY_REPO }}"
+                  IMAGE="${REGISTRY_URL}/${REGISTRY_REPO}:latest"
+
+                  cd "$DEPLOY_DIR"
+
+                  {
+                    echo "REGISTRY_URL=${REGISTRY_URL}"
+                    echo "REGISTRY_REPO=${REGISTRY_REPO}"
+                  } > .env
+
+                  {
+                    echo "VITE_SERVER_BASE_URL=${VITE_SERVER_BASE_URL}"
+                  } > .production.env
+
+                  docker login "${{ secrets.REGISTRY_URL }}" -u "${{ secrets.REGISTRY_USER }}" -p "${{ secrets.REGISTRY_TOKEN }}"
+
+                  echo "Pulling $IMAGE..."
+                  docker pull "$IMAGE"
+
+                  echo "Starting containers..."
+                  docker compose up -d --force-recreate
+
+                  echo "Deployed $IMAGE successfully."

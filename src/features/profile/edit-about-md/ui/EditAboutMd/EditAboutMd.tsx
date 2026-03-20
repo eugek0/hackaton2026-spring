@@ -5,7 +5,7 @@ import {
   type FC,
   type KeyboardEventHandler,
 } from "react";
-import MDEditor, {
+import {
   handleKeyDown,
   shortcuts,
   TextAreaCommandOrchestrator,
@@ -20,6 +20,8 @@ import {
   Textarea,
 } from "@/shared/shadcn";
 import { useProfileEditor } from "@/entities/profile";
+import styles from "./styles.module.scss";
+import { MarkdownPreview } from "@/shared/ui";
 
 export const EditAboutMd: FC = () => {
   const about = useProfileEditor((store) => store.about);
@@ -63,18 +65,15 @@ export const EditAboutMd: FC = () => {
         </TabsList>
         <TabsContent value="editor">
           <Textarea
+            className={styles["editor"]}
             ref={textareaRef}
             value={about}
             onChange={onChange}
             onKeyDown={onKeyDown}
-            style={{ width: "100%", height: 200, padding: 10 }}
           />
         </TabsContent>
         <TabsContent value="preview">
-          <MDEditor.Markdown
-            source={about}
-            style={{ whiteSpace: "pre-wrap" }}
-          />
+          <MarkdownPreview source={about} />
         </TabsContent>
       </Tabs>
     </div>

@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './../../app/routes/__root'
 import { Route as ProtectedRouteImport } from './../../app/routes/_protected'
 import { Route as NonProtectedRouteImport } from './../../app/routes/_non-protected'
 import { Route as ProtectedIndexRouteImport } from './../../app/routes/_protected/index'
+import { Route as ProtectedProfileIndexRouteImport } from './../../app/routes/_protected/profile/index'
 import { Route as NonProtectedAuthRequestPasswordChangeRouteImport } from './../../app/routes/_non-protected/auth/request-password-change'
 import { Route as NonProtectedAuthRegisterRouteImport } from './../../app/routes/_non-protected/auth/register'
 import { Route as NonProtectedAuthLoginRouteImport } from './../../app/routes/_non-protected/auth/login'
@@ -29,6 +30,11 @@ const NonProtectedRoute = NonProtectedRouteImport.update({
 const ProtectedIndexRoute = ProtectedIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => ProtectedRoute,
+} as any)
+const ProtectedProfileIndexRoute = ProtectedProfileIndexRouteImport.update({
+  id: '/profile/',
+  path: '/profile/',
   getParentRoute: () => ProtectedRoute,
 } as any)
 const NonProtectedAuthRequestPasswordChangeRoute =
@@ -66,6 +72,7 @@ export interface FileRoutesByFullPath {
   '/auth/login': typeof NonProtectedAuthLoginRoute
   '/auth/register': typeof NonProtectedAuthRegisterRoute
   '/auth/request-password-change': typeof NonProtectedAuthRequestPasswordChangeRoute
+  '/profile/': typeof ProtectedProfileIndexRoute
   '/auth/change-password/$activation': typeof NonProtectedAuthChangePasswordActivationRoute
   '/auth/verify-email/$activation': typeof NonProtectedAuthVerifyEmailActivationRoute
 }
@@ -74,6 +81,7 @@ export interface FileRoutesByTo {
   '/auth/login': typeof NonProtectedAuthLoginRoute
   '/auth/register': typeof NonProtectedAuthRegisterRoute
   '/auth/request-password-change': typeof NonProtectedAuthRequestPasswordChangeRoute
+  '/profile': typeof ProtectedProfileIndexRoute
   '/auth/change-password/$activation': typeof NonProtectedAuthChangePasswordActivationRoute
   '/auth/verify-email/$activation': typeof NonProtectedAuthVerifyEmailActivationRoute
 }
@@ -85,6 +93,7 @@ export interface FileRoutesById {
   '/_non-protected/auth/login': typeof NonProtectedAuthLoginRoute
   '/_non-protected/auth/register': typeof NonProtectedAuthRegisterRoute
   '/_non-protected/auth/request-password-change': typeof NonProtectedAuthRequestPasswordChangeRoute
+  '/_protected/profile/': typeof ProtectedProfileIndexRoute
   '/_non-protected/auth/change-password/$activation': typeof NonProtectedAuthChangePasswordActivationRoute
   '/_non-protected/auth/verify-email/$activation': typeof NonProtectedAuthVerifyEmailActivationRoute
 }
@@ -95,6 +104,7 @@ export interface FileRouteTypes {
     | '/auth/login'
     | '/auth/register'
     | '/auth/request-password-change'
+    | '/profile/'
     | '/auth/change-password/$activation'
     | '/auth/verify-email/$activation'
   fileRoutesByTo: FileRoutesByTo
@@ -103,6 +113,7 @@ export interface FileRouteTypes {
     | '/auth/login'
     | '/auth/register'
     | '/auth/request-password-change'
+    | '/profile'
     | '/auth/change-password/$activation'
     | '/auth/verify-email/$activation'
   id:
@@ -113,6 +124,7 @@ export interface FileRouteTypes {
     | '/_non-protected/auth/login'
     | '/_non-protected/auth/register'
     | '/_non-protected/auth/request-password-change'
+    | '/_protected/profile/'
     | '/_non-protected/auth/change-password/$activation'
     | '/_non-protected/auth/verify-email/$activation'
   fileRoutesById: FileRoutesById
@@ -143,6 +155,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof ProtectedIndexRouteImport
+      parentRoute: typeof ProtectedRoute
+    }
+    '/_protected/profile/': {
+      id: '/_protected/profile/'
+      path: '/profile'
+      fullPath: '/profile/'
+      preLoaderRoute: typeof ProtectedProfileIndexRouteImport
       parentRoute: typeof ProtectedRoute
     }
     '/_non-protected/auth/request-password-change': {
@@ -208,10 +227,12 @@ const NonProtectedRouteWithChildren = NonProtectedRoute._addFileChildren(
 
 interface ProtectedRouteChildren {
   ProtectedIndexRoute: typeof ProtectedIndexRoute
+  ProtectedProfileIndexRoute: typeof ProtectedProfileIndexRoute
 }
 
 const ProtectedRouteChildren: ProtectedRouteChildren = {
   ProtectedIndexRoute: ProtectedIndexRoute,
+  ProtectedProfileIndexRoute: ProtectedProfileIndexRoute,
 }
 
 const ProtectedRouteWithChildren = ProtectedRoute._addFileChildren(

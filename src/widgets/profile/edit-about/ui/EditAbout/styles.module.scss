@@ -1,0 +1,11 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.title {
+  margin: 0 5px;
+  font-size: 30px;
+  font-weight: 700;
+}

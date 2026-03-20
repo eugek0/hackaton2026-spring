@@ -6,7 +6,7 @@ import styles from "./styles.module.scss";
 export const LoginPage: FC = () => {
   return (
     <div className={styles["container"]}>
-      <AuthForm link={{ text: "Зарегистрироваться", to: "/auth/register" }}>
+      <AuthForm>
         <LoginForm />
       </AuthForm>
     </div>

@@ -1,16 +1,16 @@
 import type { ColumnDef } from "@tanstack/react-table";
-import { Edit, Ellipsis } from "lucide-react";
+import { Ellipsis } from "lucide-react";
 import {
   Button,
   cn,
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/shared/shadcn";
 import type { UserForManagement } from "../../model/types";
 import { BlockUser } from "@/features/profile/block-user";
 import styles from "./styles.module.scss";
+import { EditUser } from "@/features/profile/edit-user";
 
 export const COLUMNS: ColumnDef<UserForManagement>[] = [
   {
@@ -59,7 +59,7 @@ export const COLUMNS: ColumnDef<UserForManagement>[] = [
             <Button icon={<Ellipsis />} variant="ghost" size="sm" />
           </DropdownMenuTrigger>
           <DropdownMenuContent>
-            <DropdownMenuItem icon={<Edit />}>Редактировать</DropdownMenuItem>
+            <EditUser user={props.row.original} />
             <BlockUser userId={props.row.original.userId} />
           </DropdownMenuContent>
         </DropdownMenu>

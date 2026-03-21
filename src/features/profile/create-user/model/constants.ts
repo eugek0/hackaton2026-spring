@@ -6,4 +6,6 @@ export const CREATE_USER_INITIAL_VALUE: CreateUserFields = {
   middleName: "",
   email: "",
   phone: "",
+  password: "",
+  expiresAt: undefined,
 };

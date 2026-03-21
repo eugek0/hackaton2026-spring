@@ -1,4 +1,4 @@
-import { useState, type FC } from "react";
+import { useEffect, useState, type FC } from "react";
 import { Lock, Mail, Phone, User, UserPlus } from "lucide-react";
 import { Controller, useForm, type SubmitHandler } from "react-hook-form";
 import {
@@ -31,7 +31,6 @@ export const CreateUser: FC = () => {
   const {
     register,
     formState: { errors },
-    reset,
     control,
     handleSubmit,
   } = useForm({
@@ -52,7 +51,6 @@ export const CreateUser: FC = () => {
   const onSubmit: SubmitHandler<CreateUserFields> = async (values) => {
     await mutateAsync(values);
     onModalClose();
-    reset();
   };
 
   return (

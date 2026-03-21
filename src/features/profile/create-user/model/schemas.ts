@@ -14,6 +14,6 @@ export const CreateUserFieldsSchema = z.object({
     .string()
     .nonempty({ error: REQUIRED_FIELD_MESSAGE })
     .regex(PHONE_REGEX, { error: "Неправильно введен номер телефона" }),
-  expiresAt: z.date({ error: REQUIRED_FIELD_MESSAGE }),
-  password: z.string().min({ error: REQUIRED_FIELD_MESSAGE }),
+  expiresAt: z.date({ error: REQUIRED_FIELD_MESSAGE }).optional(),
+  password: z.string().nonempty({ error: REQUIRED_FIELD_MESSAGE }),
 });

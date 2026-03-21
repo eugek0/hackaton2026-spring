@@ -5,6 +5,7 @@ import type {
   CreateUserPayload,
   EditAvatarPayload,
   EditUserInfoByUserPayload,
+  EditUserPayload,
   GetProfileMethodResponse,
   GetUsersResponse,
 } from "./types";
@@ -38,5 +39,10 @@ export const getProfileById: QueryMethod<string, GetProfileMethodResponse> = (
   id,
 ) => transport.get(`/auth/one-user?userId=${id}`);
 
-export const blockUserMethod: MutationMethod<BanUserPayload, void> = (payload) =>
-  transport.patch("/auth/ban-user", payload);
+export const blockUserMethod: MutationMethod<BanUserPayload, void> = (
+  payload,
+) => transport.patch("/auth/ban-user", payload);
+
+export const editUserMethod: MutationMethod<EditUserPayload, void> = (
+  payload,
+) => transport.patch("/auth/edit-by-admin", payload);

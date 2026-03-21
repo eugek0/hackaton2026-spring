@@ -2,16 +2,17 @@ export interface Profile {
   id: string;
   email: string;
   avatarUrl: string | null;
-  firstName: string | null;
-  lastName: string | null;
-  middleName: string | null;
-  about: string | null;
-  phone: string | null;
+  firstName: string;
+  lastName: string;
+  middleName: string;
+  about: string;
+  phone: string;
   roles: Role[];
 }
 
 export interface UserForManagement extends Omit<Profile, "id"> {
   userId: string;
+  expiresAt: Date;
   isExpired: boolean;
 }
 
@@ -45,7 +46,11 @@ export interface CreateUserPayload {
   phone: string;
   email: string;
   password: string;
-  expiresAt: Date;
+  expiresAt?: Date;
+}
+
+export interface EditUserPayload extends Omit<CreateUserPayload, "password"> {
+  userId: string;
 }
 
 export interface BanUserPayload {

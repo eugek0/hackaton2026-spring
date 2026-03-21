@@ -31,14 +31,16 @@ export const MyProfileBadge: FC = () => {
         className={styles["content"]}
       >
         <DropdownMenuGroup>
-          <DropdownMenuLabel>
-            <Link to="/profile">
-              <div className={styles["account"]}>
-                <UserRound className={styles["accountIconSvg"]} />
-                <span>Аккаунт</span>
-              </div>
-            </Link>
-          </DropdownMenuLabel>
+          {profile?.role === "user" && (
+            <DropdownMenuLabel>
+              <Link to="/profile">
+                <div className={styles["account"]}>
+                  <UserRound className={styles["accountIconSvg"]} />
+                  <span>Аккаунт</span>
+                </div>
+              </Link>
+            </DropdownMenuLabel>
+          )}
           <LogoutDropdownItem />
         </DropdownMenuGroup>
       </DropdownMenuContent>

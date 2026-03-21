@@ -1,4 +1,6 @@
 import type { FC } from "react";
+import { Link, Outlet } from "@tanstack/react-router";
+import { Dna, ListCheck, List, Settings } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -8,15 +10,16 @@ import {
   SidebarMenuItem,
   SidebarHeader,
 } from "@/shared/shadcn/components/ui/sidebar";
-import { MyProfileBadge } from "@/widgets/profile/my-profile-badge";
-import { Dna, ListCheck, List, Settings } from "lucide-react";
-import styles from "./styles.module.scss";
 import { SidebarProvider } from "@/shared/shadcn";
+import { MyProfileBadge } from "@/widgets/profile/my-profile-badge";
 import { SidebarTriggerButton } from "../SidebarTriggerButton/SidebarTriggerButton";
 import { SidebarInset } from "@/shared/shadcn/components/ui/sidebar";
-import { Outlet } from "@tanstack/react-router";
+import { useGetProfileQuery } from "@/entities/profile";
+import styles from "./styles.module.scss";
 
 export const AppSidebar: FC = () => {
+  const { data: profile } = useGetProfileQuery();
+
   return (
     <SidebarProvider defaultOpen>
       <Sidebar>
@@ -39,12 +42,16 @@ export const AppSidebar: FC = () => {
                 <span>Мои Опросники</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton className={styles.sidebarMenuButton}>
-                <List />
-                <span>Список психологов</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
+            {profile?.role === "admin" && (
+              <SidebarMenuItem>
+                <Link to="/users">
+                  <SidebarMenuButton className={styles.sidebarMenuButton}>
+                    <List />
+                    <span>Список психологов</span>
+                  </SidebarMenuButton>
+                </Link>
+              </SidebarMenuItem>
+            )}
             <SidebarMenuItem>
               <SidebarMenuButton className={styles.sidebarMenuButton}>
                 <Settings />

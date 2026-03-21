@@ -7,7 +7,10 @@ export interface Profile {
   middleName: string;
   about: string;
   phone: string;
+  role: Role;
 }
+
+export type Role = "admin" | "user";
 
 export interface GetProfileMethodResponse {
   user: Profile;

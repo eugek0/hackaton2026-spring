@@ -6,7 +6,7 @@ export interface Profile {
   lastName: string;
   middleName: string;
   about: string;
-  phone: string
+  phone: string;
 }
 
 export interface GetProfileMethodResponse {
@@ -20,4 +20,8 @@ export interface ProfileEditorStore {
 
 export interface EditAvatarPayload {
   file: File;
+}
+
+export interface EditUserInfoByUserPayload {
+  about: string;
 }

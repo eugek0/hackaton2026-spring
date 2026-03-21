@@ -11,15 +11,16 @@ import { ExternalLink } from "lucide-react";
 export const ProfileQrCode: FC = () => {
   const { data: profile } = useGetProfileQuery();
 
-  const profilePath = `/profile/${profile?.id}`;
-  const profileURL = `${window.location.origin}${profilePath}`;
+  const visitCardPath = `/auth/visit-card/${profile?.id}`;
+  const visitCardURL = `${window.location.origin}${visitCardPath}`;
 
   return (
     <div className={styles.container}>
       <div className={styles.qrCodeContainer}>
-        <QRCode value={profileURL} size={128} />
+        <QRCode value={visitCardURL} size={128} />
       </div>
-      <Link to={profilePath} className={styles.showCardButton}>
+
+      <Link to={visitCardPath} className={styles.showCardButton}>
         <ExternalLink className={styles.buttonIcon} />
         <span>Показать визитку</span>
       </Link>

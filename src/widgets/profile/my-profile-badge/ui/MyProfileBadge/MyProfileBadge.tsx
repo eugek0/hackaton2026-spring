@@ -1,4 +1,6 @@
 import type { FC } from "react";
+import { UserRound, ListChevronsUpDown } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -9,7 +11,6 @@ import {
 import { ProfileBadge, useGetProfileQuery } from "@/entities/profile";
 import { LogoutDropdownItem } from "@/features/auth/logout";
 import styles from "./styles.module.scss";
-import { UserRound, ListChevronsUpDown } from "lucide-react";
 
 export const MyProfileBadge: FC = () => {
   const { data: profile } = useGetProfileQuery();
@@ -31,10 +32,12 @@ export const MyProfileBadge: FC = () => {
       >
         <DropdownMenuGroup>
           <DropdownMenuLabel>
-            <div className={styles["account"]}>
-              <UserRound className={styles["accountIconSvg"]} />
-              <span>Аккаунт</span>
-            </div>
+            <Link to="/profile">
+              <div className={styles["account"]}>
+                <UserRound className={styles["accountIconSvg"]} />
+                <span>Аккаунт</span>
+              </div>
+            </Link>
           </DropdownMenuLabel>
           <LogoutDropdownItem />
         </DropdownMenuGroup>

@@ -18,7 +18,7 @@ import { Outlet } from "@tanstack/react-router";
 
 export const AppSidebar: FC = () => {
   return (
-    <SidebarProvider defaultOpen={false}>
+    <SidebarProvider defaultOpen>
       <Sidebar>
         <SidebarHeader className={styles.sidebarHeader}>
           <div className={styles.sidebarLogo}>

@@ -1,4 +1,5 @@
 .container {
+  height: 100%;
   display: flex;
   flex-direction: column;
   gap: 15px;
@@ -8,4 +9,8 @@
   margin: 0 5px;
   font-size: 30px;
   font-weight: 700;
+}
+
+.editor {
+  height: 100%;
 }

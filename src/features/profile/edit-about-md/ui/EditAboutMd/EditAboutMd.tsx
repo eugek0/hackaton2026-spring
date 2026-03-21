@@ -22,8 +22,9 @@ import {
 import { useProfileEditor } from "@/entities/profile";
 import styles from "./styles.module.scss";
 import { MarkdownPreview } from "@/shared/ui";
+import type { EditAboutMdProps } from "./types";
 
-export const EditAboutMd: FC = () => {
+export const EditAboutMd: FC<EditAboutMdProps> = ({ className }) => {
   const about = useProfileEditor((store) => store.about);
   const setAbout = useProfileEditor((store) => store.setAbout);
 
@@ -51,8 +52,8 @@ export const EditAboutMd: FC = () => {
   };
 
   return (
-    <div>
-      <Tabs defaultValue="editor">
+    <div className={className}>
+      <Tabs className={styles["tabs"]} defaultValue="editor">
         <TabsList>
           <TabsTrigger value="editor">
             <Code />
@@ -63,7 +64,7 @@ export const EditAboutMd: FC = () => {
             Просмотр
           </TabsTrigger>
         </TabsList>
-        <TabsContent value="editor">
+        <TabsContent className={styles["tab-content"]} value="editor">
           <Textarea
             className={styles["editor"]}
             ref={textareaRef}
@@ -72,7 +73,7 @@ export const EditAboutMd: FC = () => {
             onKeyDown={onKeyDown}
           />
         </TabsContent>
-        <TabsContent value="preview">
+        <TabsContent className={styles["tab-content"]} value="preview">
           <MarkdownPreview source={about} />
         </TabsContent>
       </Tabs>

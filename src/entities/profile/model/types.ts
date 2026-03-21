@@ -12,3 +12,7 @@ export interface ProfileEditorStore {
   about: string;
   setAbout: (value: string) => void;
 }
+
+export interface EditAvatarPayload {
+  file: File;
+}

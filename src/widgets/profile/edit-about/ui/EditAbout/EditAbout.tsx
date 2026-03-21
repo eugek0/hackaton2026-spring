@@ -11,7 +11,7 @@ export const EditAbout: FC = () => {
         клиентам больше узнать о вас перед сессий. Пишите свободно - объем
         текста не ограничен.
       </p>
-      <EditAboutMd />
+      <EditAboutMd className={styles["editor"]} />
     </div>
   );
 };

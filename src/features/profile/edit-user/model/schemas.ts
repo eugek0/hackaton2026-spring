@@ -15,5 +15,5 @@ export const EditUserFieldsSchema = z.object({
     .string()
     .nonempty({ error: REQUIRED_FIELD_MESSAGE })
     .regex(PHONE_REGEX, { error: "Неправильно введен номер телефона" }),
-  expiresAt: z.date({ error: REQUIRED_FIELD_MESSAGE }),
+  expiresAt: z.date({ error: REQUIRED_FIELD_MESSAGE }).nullable().optional(),
 });

@@ -41,7 +41,7 @@ export const EditUser: FC<EditUserProps> = ({ user }) => {
     handleSubmit,
   } = useForm({
     resolver: zodResolver(EditUserFieldsSchema),
-    defaultValues: user,
+    values: user,
   });
 
   const { mutateAsync } = useEditUserMutation();

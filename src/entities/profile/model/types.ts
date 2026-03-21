@@ -49,8 +49,12 @@ export interface CreateUserPayload {
   expiresAt?: Date;
 }
 
-export interface EditUserPayload extends Omit<CreateUserPayload, "password"> {
+export interface EditUserPayload extends Omit<
+  CreateUserPayload,
+  "password" | "expiresAt"
+> {
   userId: string;
+  expiresAt?: Date | null;
 }
 
 export interface BanUserPayload {

@@ -1,0 +1,54 @@
+.container {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.markdown {
+  width: 100%;
+  background: transparent !important;
+  color: #c7d0cb !important;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.markdown :global(h1),
+.markdown :global(h2),
+.markdown :global(h3) {
+  margin: 0 0 18px;
+  color: #f3f7f4;
+  line-height: 1.15;
+}
+
+.markdown :global(h1) {
+  font-size: 52px;
+  font-weight: 700;
+}
+
+.markdown :global(h2) {
+  font-size: 28px;
+  font-weight: 700;
+  margin-top: 34px;
+}
+
+.markdown :global(p) {
+  margin: 0 0 14px;
+}
+
+.markdown :global(ul),
+.markdown :global(ol) {
+  margin: 0 0 18px;
+  padding-left: 24px;
+}
+
+.markdown :global(li) {
+  margin-bottom: 10px;
+}
+
+.markdown :global(blockquote) {
+  margin: 24px 0;
+  padding: 20px 24px;
+  border-left: 4px solid var(--primary);
+  background: rgba(113, 255, 62, 0.06);
+  color: #e6efe8;
+}

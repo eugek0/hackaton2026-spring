@@ -2,11 +2,11 @@ export interface Profile {
   id: string;
   email: string;
   avatarUrl: string | null;
-  firstName: string;
-  lastName: string;
-  middleName: string;
+  firstName: string | null;
+  lastName: string | null;
+  middleName: string | null;
   about: string;
-  phone: string;
+  phone: string | null;
 }
 
 export interface GetProfileMethodResponse {

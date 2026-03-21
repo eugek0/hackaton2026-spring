@@ -24,3 +24,7 @@ export const editUserInfoByUserMutation: MutationMethod<
   EditUserInfoByUserPayload,
   void
 > = (payload) => transport.patch("/auth/edit-by-user", payload);
+
+export const getProfileById: QueryMethod<string, GetProfileMethodResponse> = (
+  id,
+) => transport.get(`/auth/one-user?userId=${id}`);

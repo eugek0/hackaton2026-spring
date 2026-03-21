@@ -1,3 +1,52 @@
 .trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
   width: fit-content;
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.accountIconSvg {
+  width: 15px;
+  height: 15px;
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .trigger {
+    gap: 8px;
+  }
+
+  .account {
+    font-size: 13px;
+  }
+
+  .accountIconSvg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (max-width: 767px) {
+  .trigger {
+    width: 100%;
+    gap: 8px;
+    justify-content: space-between;
+  }
+
+  .account {
+    font-size: 13px;
+  }
+
+  .accountIconSvg {
+    width: 18px;
+    height: 18px;
+  }
 }

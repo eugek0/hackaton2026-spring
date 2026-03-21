@@ -1,4 +1,6 @@
 import type { FC } from "react";
+import { UserRound, ListChevronsUpDown } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -18,11 +20,27 @@ export const MyProfileBadge: FC = () => {
       <DropdownMenuTrigger asChild>
         <div className={styles["trigger"]}>
           <ProfileBadge profile={profile!} />
+          <ListChevronsUpDown className={styles["accountIconSvg"]} />
         </div>
       </DropdownMenuTrigger>
-      <DropdownMenuContent>
+      <DropdownMenuContent
+        side="right"
+        align="end"
+        sideOffset={20}
+        alignOffset={-10}
+        className={styles["content"]}
+      >
         <DropdownMenuGroup>
-          <DropdownMenuLabel>Действия</DropdownMenuLabel>
+          {profile?.roles.includes("USER") && (
+            <DropdownMenuLabel>
+              <Link to="/profile">
+                <div className={styles["account"]}>
+                  <UserRound className={styles["accountIconSvg"]} />
+                  <span>Аккаунт</span>
+                </div>
+              </Link>
+            </DropdownMenuLabel>
+          )}
           <LogoutDropdownItem />
         </DropdownMenuGroup>
       </DropdownMenuContent>

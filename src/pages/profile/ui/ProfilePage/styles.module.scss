@@ -1,0 +1,13 @@
+.container {
+  height: 100%;
+  display: flex;
+  box-sizing: border-box;
+  gap: 30px;
+}
+
+.leftColumn {
+  display: flex;
+  align-items: space-between;
+  flex-direction: column;
+  gap: 30px;
+}

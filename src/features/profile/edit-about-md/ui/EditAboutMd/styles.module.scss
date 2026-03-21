@@ -1,0 +1,25 @@
+.editor {
+  width: 100%;
+  padding: 10px;
+  resize: none;
+  height: 700px;
+}
+
+.tabs {
+  height: 100%;
+}
+
+.tab-content {
+  height: 100%;
+}
+
+.preview {
+  display: flex;
+  overflow-y: hidden;
+  height: 100%;
+}
+
+.tabs-list {
+  display: flex;
+  justify-content: space-between;
+}

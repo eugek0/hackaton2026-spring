@@ -6,5 +6,6 @@ export const Route = createFileRoute("/visit-card/$id")({
 });
 
 function RouteComponent() {
-  return <VisitCardPage />;
+  const { id } = Route.useParams();
+  return <VisitCardPage id={id} />;
 }

@@ -1,0 +1,28 @@
+export interface QuestionI {
+  order: number;
+  text: string;
+  type: QuestionType;
+  options?: QuestionOptionI[];
+  anwer?: string;
+}
+
+export type QuestionType =
+  | "text"
+  | "textArea"
+  | "singleChoice"
+  | "multipleChoice"
+  | "yesno"
+  | "number"
+  | "date"
+  | "ratingScale"
+  | "slider";
+
+export interface QuestionOptionI {
+  text: string;
+  metriks: QuestionMetriksI[];
+}
+
+export interface QuestionMetriksI {
+  text: string;
+  value: number;
+}

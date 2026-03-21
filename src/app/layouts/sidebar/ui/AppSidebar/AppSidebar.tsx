@@ -22,7 +22,7 @@ export const AppSidebar: FC = () => {
 
   return (
     <SidebarProvider defaultOpen>
-      <Sidebar>
+      <Sidebar className={styles["sidebar"]}>
         <SidebarHeader className={styles.sidebarHeader}>
           <div className={styles.sidebarLogo}>
             <div className={styles.sidebarLogoIcon}>
@@ -35,7 +35,7 @@ export const AppSidebar: FC = () => {
         </SidebarHeader>
 
         <SidebarContent>
-          <SidebarMenu>
+          <SidebarMenu className={styles.menu}>
             <SidebarMenuItem>
               <SidebarMenuButton className={styles.sidebarMenuButton}>
                 <ListCheck />

@@ -4,6 +4,7 @@ import DropZone from "@/features/tests/questions-list/ui/drop-zone/DropZone";
 import { DragDropProvider } from "@dnd-kit/react";
 import { useQuestionStore } from "@/features/tests/questions-list/model/store";
 import { addQuestionSelector } from "@/features/tests/questions-list/model/selector";
+import QuestionSettings from "@/features/tests/questions-list/ui/question-settings/QuestionSettings";
 
 const CreateTest = () => {
     const addQuestion = useQuestionStore(addQuestionSelector);
@@ -12,6 +13,7 @@ const CreateTest = () => {
             addQuestion({
                 type: e.operation.source.id,
                 text: "Введите ошибку",
+                order: 1,
             });
         }
     };
@@ -22,7 +24,7 @@ const CreateTest = () => {
 
                 <DropZone />
 
-                <div>12312</div>
+                <QuestionSettings />
             </div>
         </DragDropProvider>
     );

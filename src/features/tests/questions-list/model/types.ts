@@ -25,3 +25,7 @@ export interface QuestionStoreActions {
 }
 
 export interface QuestionStore extends QuestionStoreActions, QuestionState {}
+
+export interface PropertiesSettingsForm {
+  textQuestion: string
+}

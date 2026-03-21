@@ -1,10 +1,10 @@
 .container {
   width: 100%;
   max-width: 420px;
-  min-height: 440px;
+  min-height: 390px;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 15px;
   padding: 28px 32px;
   border-radius: 18px;
   background-color: #101715;
@@ -62,5 +62,4 @@
   justify-content: center;
   padding: 18px 0;
   border-top: 1px solid rgba(255, 255, 255, 0.04);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
 }

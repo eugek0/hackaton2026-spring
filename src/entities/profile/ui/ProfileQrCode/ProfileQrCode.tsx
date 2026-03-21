@@ -19,7 +19,6 @@ export const ProfileQrCode: FC = () => {
       <div className={styles.qrCodeContainer}>
         <QRCode value={profileURL} size={128} />
       </div>
-
       <Link to={profilePath} className={styles.showCardButton}>
         <ExternalLink className={styles.buttonIcon} />
         <span>Показать визитку</span>

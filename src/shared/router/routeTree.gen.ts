@@ -11,13 +11,13 @@
 import { Route as rootRouteImport } from './../../app/routes/__root'
 import { Route as ProtectedRouteImport } from './../../app/routes/_protected'
 import { Route as NonProtectedRouteImport } from './../../app/routes/_non-protected'
+import { Route as VisitCardIdRouteImport } from './../../app/routes/visit-card/$id'
 import { Route as ProtectedSidebarRouteImport } from './../../app/routes/_protected/_sidebar'
 import { Route as ProtectedSidebarIndexRouteImport } from './../../app/routes/_protected/_sidebar/index'
 import { Route as NonProtectedAuthRequestPasswordChangeRouteImport } from './../../app/routes/_non-protected/auth/request-password-change'
 import { Route as NonProtectedAuthRegisterRouteImport } from './../../app/routes/_non-protected/auth/register'
 import { Route as NonProtectedAuthLoginRouteImport } from './../../app/routes/_non-protected/auth/login'
 import { Route as ProtectedSidebarProfileIndexRouteImport } from './../../app/routes/_protected/_sidebar/profile/index'
-import { Route as NonProtectedAuthVisitCardIdRouteImport } from './../../app/routes/_non-protected/auth/visit-card/$id'
 import { Route as NonProtectedAuthVerifyEmailActivationRouteImport } from './../../app/routes/_non-protected/auth/verify-email.$activation'
 import { Route as NonProtectedAuthChangePasswordActivationRouteImport } from './../../app/routes/_non-protected/auth/change-password.$activation'
 
@@ -27,6 +27,11 @@ const ProtectedRoute = ProtectedRouteImport.update({
 } as any)
 const NonProtectedRoute = NonProtectedRouteImport.update({
   id: '/_non-protected',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VisitCardIdRoute = VisitCardIdRouteImport.update({
+  id: '/visit-card/$id',
+  path: '/visit-card/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProtectedSidebarRoute = ProtectedSidebarRouteImport.update({
@@ -61,12 +66,6 @@ const ProtectedSidebarProfileIndexRoute =
     path: '/profile/',
     getParentRoute: () => ProtectedSidebarRoute,
   } as any)
-const NonProtectedAuthVisitCardIdRoute =
-  NonProtectedAuthVisitCardIdRouteImport.update({
-    id: '/auth/visit-card/$id',
-    path: '/auth/visit-card/$id',
-    getParentRoute: () => NonProtectedRoute,
-  } as any)
 const NonProtectedAuthVerifyEmailActivationRoute =
   NonProtectedAuthVerifyEmailActivationRouteImport.update({
     id: '/auth/verify-email/$activation',
@@ -82,22 +81,22 @@ const NonProtectedAuthChangePasswordActivationRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof ProtectedSidebarIndexRoute
+  '/visit-card/$id': typeof VisitCardIdRoute
   '/auth/login': typeof NonProtectedAuthLoginRoute
   '/auth/register': typeof NonProtectedAuthRegisterRoute
   '/auth/request-password-change': typeof NonProtectedAuthRequestPasswordChangeRoute
   '/auth/change-password/$activation': typeof NonProtectedAuthChangePasswordActivationRoute
   '/auth/verify-email/$activation': typeof NonProtectedAuthVerifyEmailActivationRoute
-  '/auth/visit-card/$id': typeof NonProtectedAuthVisitCardIdRoute
   '/profile/': typeof ProtectedSidebarProfileIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof ProtectedSidebarIndexRoute
+  '/visit-card/$id': typeof VisitCardIdRoute
   '/auth/login': typeof NonProtectedAuthLoginRoute
   '/auth/register': typeof NonProtectedAuthRegisterRoute
   '/auth/request-password-change': typeof NonProtectedAuthRequestPasswordChangeRoute
   '/auth/change-password/$activation': typeof NonProtectedAuthChangePasswordActivationRoute
   '/auth/verify-email/$activation': typeof NonProtectedAuthVerifyEmailActivationRoute
-  '/auth/visit-card/$id': typeof NonProtectedAuthVisitCardIdRoute
   '/profile': typeof ProtectedSidebarProfileIndexRoute
 }
 export interface FileRoutesById {
@@ -105,54 +104,55 @@ export interface FileRoutesById {
   '/_non-protected': typeof NonProtectedRouteWithChildren
   '/_protected': typeof ProtectedRouteWithChildren
   '/_protected/_sidebar': typeof ProtectedSidebarRouteWithChildren
+  '/visit-card/$id': typeof VisitCardIdRoute
   '/_non-protected/auth/login': typeof NonProtectedAuthLoginRoute
   '/_non-protected/auth/register': typeof NonProtectedAuthRegisterRoute
   '/_non-protected/auth/request-password-change': typeof NonProtectedAuthRequestPasswordChangeRoute
   '/_protected/_sidebar/': typeof ProtectedSidebarIndexRoute
   '/_non-protected/auth/change-password/$activation': typeof NonProtectedAuthChangePasswordActivationRoute
   '/_non-protected/auth/verify-email/$activation': typeof NonProtectedAuthVerifyEmailActivationRoute
-  '/_non-protected/auth/visit-card/$id': typeof NonProtectedAuthVisitCardIdRoute
   '/_protected/_sidebar/profile/': typeof ProtectedSidebarProfileIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/visit-card/$id'
     | '/auth/login'
     | '/auth/register'
     | '/auth/request-password-change'
     | '/auth/change-password/$activation'
     | '/auth/verify-email/$activation'
-    | '/auth/visit-card/$id'
     | '/profile/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/visit-card/$id'
     | '/auth/login'
     | '/auth/register'
     | '/auth/request-password-change'
     | '/auth/change-password/$activation'
     | '/auth/verify-email/$activation'
-    | '/auth/visit-card/$id'
     | '/profile'
   id:
     | '__root__'
     | '/_non-protected'
     | '/_protected'
     | '/_protected/_sidebar'
+    | '/visit-card/$id'
     | '/_non-protected/auth/login'
     | '/_non-protected/auth/register'
     | '/_non-protected/auth/request-password-change'
     | '/_protected/_sidebar/'
     | '/_non-protected/auth/change-password/$activation'
     | '/_non-protected/auth/verify-email/$activation'
-    | '/_non-protected/auth/visit-card/$id'
     | '/_protected/_sidebar/profile/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   NonProtectedRoute: typeof NonProtectedRouteWithChildren
   ProtectedRoute: typeof ProtectedRouteWithChildren
+  VisitCardIdRoute: typeof VisitCardIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -169,6 +169,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof NonProtectedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/visit-card/$id': {
+      id: '/visit-card/$id'
+      path: '/visit-card/$id'
+      fullPath: '/visit-card/$id'
+      preLoaderRoute: typeof VisitCardIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_protected/_sidebar': {
@@ -213,13 +220,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProtectedSidebarProfileIndexRouteImport
       parentRoute: typeof ProtectedSidebarRoute
     }
-    '/_non-protected/auth/visit-card/$id': {
-      id: '/_non-protected/auth/visit-card/$id'
-      path: '/auth/visit-card/$id'
-      fullPath: '/auth/visit-card/$id'
-      preLoaderRoute: typeof NonProtectedAuthVisitCardIdRouteImport
-      parentRoute: typeof NonProtectedRoute
-    }
     '/_non-protected/auth/verify-email/$activation': {
       id: '/_non-protected/auth/verify-email/$activation'
       path: '/auth/verify-email/$activation'
@@ -243,7 +243,6 @@ interface NonProtectedRouteChildren {
   NonProtectedAuthRequestPasswordChangeRoute: typeof NonProtectedAuthRequestPasswordChangeRoute
   NonProtectedAuthChangePasswordActivationRoute: typeof NonProtectedAuthChangePasswordActivationRoute
   NonProtectedAuthVerifyEmailActivationRoute: typeof NonProtectedAuthVerifyEmailActivationRoute
-  NonProtectedAuthVisitCardIdRoute: typeof NonProtectedAuthVisitCardIdRoute
 }
 
 const NonProtectedRouteChildren: NonProtectedRouteChildren = {
@@ -255,7 +254,6 @@ const NonProtectedRouteChildren: NonProtectedRouteChildren = {
     NonProtectedAuthChangePasswordActivationRoute,
   NonProtectedAuthVerifyEmailActivationRoute:
     NonProtectedAuthVerifyEmailActivationRoute,
-  NonProtectedAuthVisitCardIdRoute: NonProtectedAuthVisitCardIdRoute,
 }
 
 const NonProtectedRouteWithChildren = NonProtectedRoute._addFileChildren(
@@ -290,6 +288,7 @@ const ProtectedRouteWithChildren = ProtectedRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   NonProtectedRoute: NonProtectedRouteWithChildren,
   ProtectedRoute: ProtectedRouteWithChildren,
+  VisitCardIdRoute: VisitCardIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

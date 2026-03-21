@@ -11,7 +11,7 @@ import { ExternalLink } from "lucide-react";
 export const ProfileQrCode: FC = () => {
   const { data: profile } = useGetProfileQuery();
 
-  const visitCardPath = `/auth/visit-card/${profile?.id}`;
+  const visitCardPath = `/visit-card/${profile?.id}`;
   const visitCardURL = `${window.location.origin}${visitCardPath}`;
 
   return (

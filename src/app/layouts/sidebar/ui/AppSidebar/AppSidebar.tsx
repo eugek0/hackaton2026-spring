@@ -59,7 +59,7 @@ export const AppSidebar: FC = () => {
       </Sidebar>
 
       <SidebarInset>
-        <main>
+        <main className={styles["content"]}>
           <SidebarTriggerButton />
           <Outlet />
         </main>

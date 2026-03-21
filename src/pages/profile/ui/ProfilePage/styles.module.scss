@@ -1,5 +1,6 @@
 .container {
-  height: 100vh;
+  height: 100%;
   display: flex;
+  box-sizing: border-box;
   gap: 30px;
 }

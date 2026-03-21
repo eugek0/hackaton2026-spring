@@ -1,12 +1,12 @@
 import type { FC } from "react";
 import { EditAbout } from "@/widgets/profile/edit-about";
-import { EditableAvatar } from "@/widgets/profile/editable-avatar";
+import { ProfileCard } from "@/widgets/profile/profile-card";
 import styles from "./styles.module.scss";
 
 export const ProfilePage: FC = () => {
   return (
-    <div className={styles['container']}>
-      <EditableAvatar />
+    <div className={styles["container"]}>
+      <ProfileCard />
       <EditAbout />
     </div>
   );

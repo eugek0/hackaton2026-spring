@@ -55,8 +55,6 @@ export const EditUser: FC<EditUserProps> = ({ user }) => {
   };
 
   const onSubmit: SubmitHandler<EditUserFields> = async (values) => {
-    console.log(values);
-
     await mutateAsync(values);
     onModalClose();
     reset();

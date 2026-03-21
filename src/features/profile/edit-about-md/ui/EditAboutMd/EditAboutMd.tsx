@@ -1,26 +1,10 @@
-import {
-  useEffect,
-  useRef,
-  useState,
-  type ChangeEventHandler,
-  type FC,
-  type KeyboardEventHandler,
-} from "react";
-import {
-  handleKeyDown,
-  shortcuts,
+import { useEffect, useRef, useState, type FC } from "react";
+import MDEditor, {
   TextAreaCommandOrchestrator,
-  getCommands,
+  type MDEditorProps,
 } from "@uiw/react-md-editor";
 import { AppWindowIcon, Code } from "lucide-react";
-import {
-  cn,
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-  Textarea,
-} from "@/shared/shadcn";
+import { cn, Tabs, TabsContent, TabsList, TabsTrigger } from "@/shared/shadcn";
 import { useGetProfileQuery, useProfileEditor } from "@/entities/profile";
 import styles from "./styles.module.scss";
 import { MarkdownPreview } from "@/shared/ui";
@@ -42,20 +26,12 @@ export const EditAboutMd: FC<EditAboutMdProps> = ({ className }) => {
   const textareaRef = useRef(null);
   const orchestratorRef = useRef<TextAreaCommandOrchestrator>(null);
 
-  const onKeyDown: KeyboardEventHandler<HTMLTextAreaElement> = (event) => {
-    handleKeyDown(event, 2, false);
-
-    if (orchestratorRef.current) {
-      shortcuts(event, getCommands(), orchestratorRef.current);
-    }
-  };
-
   const onModeChange = (mode: string) => {
     setMode(mode as TabsMode);
   };
 
-  const onChange: ChangeEventHandler<HTMLTextAreaElement> = (event) => {
-    setAbout(event.target.value);
+  const onChange: MDEditorProps["onChange"] = (value) => {
+    setAbout(value ?? "");
   };
 
   useEffect(() => {
@@ -91,12 +67,11 @@ export const EditAboutMd: FC<EditAboutMdProps> = ({ className }) => {
           {mode === "editor" && <EditUserInfoByUser />}
         </div>
         <TabsContent className={styles["tab-content"]} value="editor">
-          <Textarea
+          <MDEditor
             className={styles["editor"]}
-            ref={textareaRef}
             value={about}
             onChange={onChange}
-            onKeyDown={onKeyDown}
+            preview="edit"
           />
         </TabsContent>
         <TabsContent

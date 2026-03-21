@@ -11,11 +11,13 @@
 import { Route as rootRouteImport } from './../../app/routes/__root'
 import { Route as ProtectedRouteImport } from './../../app/routes/_protected'
 import { Route as NonProtectedRouteImport } from './../../app/routes/_non-protected'
+import { Route as VisitCardIdRouteImport } from './../../app/routes/visit-card/$id'
 import { Route as ProtectedSidebarRouteImport } from './../../app/routes/_protected/_sidebar'
 import { Route as ProtectedSidebarIndexRouteImport } from './../../app/routes/_protected/_sidebar/index'
 import { Route as NonProtectedAuthRequestPasswordChangeRouteImport } from './../../app/routes/_non-protected/auth/request-password-change'
 import { Route as NonProtectedAuthRegisterRouteImport } from './../../app/routes/_non-protected/auth/register'
 import { Route as NonProtectedAuthLoginRouteImport } from './../../app/routes/_non-protected/auth/login'
+import { Route as ProtectedSidebarUsersIndexRouteImport } from './../../app/routes/_protected/_sidebar/users/index'
 import { Route as ProtectedSidebarTestsIndexRouteImport } from './../../app/routes/_protected/_sidebar/tests/index'
 import { Route as ProtectedSidebarProfileIndexRouteImport } from './../../app/routes/_protected/_sidebar/profile/index'
 import { Route as ProtectedSidebarTestsCreateRouteImport } from './../../app/routes/_protected/_sidebar/tests/create'
@@ -28,6 +30,11 @@ const ProtectedRoute = ProtectedRouteImport.update({
 } as any)
 const NonProtectedRoute = NonProtectedRouteImport.update({
   id: '/_non-protected',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VisitCardIdRoute = VisitCardIdRouteImport.update({
+  id: '/visit-card/$id',
+  path: '/visit-card/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProtectedSidebarRoute = ProtectedSidebarRouteImport.update({
@@ -56,6 +63,12 @@ const NonProtectedAuthLoginRoute = NonProtectedAuthLoginRouteImport.update({
   path: '/auth/login',
   getParentRoute: () => NonProtectedRoute,
 } as any)
+const ProtectedSidebarUsersIndexRoute =
+  ProtectedSidebarUsersIndexRouteImport.update({
+    id: '/users/',
+    path: '/users/',
+    getParentRoute: () => ProtectedSidebarRoute,
+  } as any)
 const ProtectedSidebarTestsIndexRoute =
   ProtectedSidebarTestsIndexRouteImport.update({
     id: '/tests/',
@@ -89,6 +102,7 @@ const NonProtectedAuthChangePasswordActivationRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof ProtectedSidebarIndexRoute
+  '/visit-card/$id': typeof VisitCardIdRoute
   '/auth/login': typeof NonProtectedAuthLoginRoute
   '/auth/register': typeof NonProtectedAuthRegisterRoute
   '/auth/request-password-change': typeof NonProtectedAuthRequestPasswordChangeRoute
@@ -97,9 +111,11 @@ export interface FileRoutesByFullPath {
   '/tests/create': typeof ProtectedSidebarTestsCreateRoute
   '/profile/': typeof ProtectedSidebarProfileIndexRoute
   '/tests/': typeof ProtectedSidebarTestsIndexRoute
+  '/users/': typeof ProtectedSidebarUsersIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof ProtectedSidebarIndexRoute
+  '/visit-card/$id': typeof VisitCardIdRoute
   '/auth/login': typeof NonProtectedAuthLoginRoute
   '/auth/register': typeof NonProtectedAuthRegisterRoute
   '/auth/request-password-change': typeof NonProtectedAuthRequestPasswordChangeRoute
@@ -108,12 +124,14 @@ export interface FileRoutesByTo {
   '/tests/create': typeof ProtectedSidebarTestsCreateRoute
   '/profile': typeof ProtectedSidebarProfileIndexRoute
   '/tests': typeof ProtectedSidebarTestsIndexRoute
+  '/users': typeof ProtectedSidebarUsersIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_non-protected': typeof NonProtectedRouteWithChildren
   '/_protected': typeof ProtectedRouteWithChildren
   '/_protected/_sidebar': typeof ProtectedSidebarRouteWithChildren
+  '/visit-card/$id': typeof VisitCardIdRoute
   '/_non-protected/auth/login': typeof NonProtectedAuthLoginRoute
   '/_non-protected/auth/register': typeof NonProtectedAuthRegisterRoute
   '/_non-protected/auth/request-password-change': typeof NonProtectedAuthRequestPasswordChangeRoute
@@ -123,11 +141,13 @@ export interface FileRoutesById {
   '/_protected/_sidebar/tests/create': typeof ProtectedSidebarTestsCreateRoute
   '/_protected/_sidebar/profile/': typeof ProtectedSidebarProfileIndexRoute
   '/_protected/_sidebar/tests/': typeof ProtectedSidebarTestsIndexRoute
+  '/_protected/_sidebar/users/': typeof ProtectedSidebarUsersIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/visit-card/$id'
     | '/auth/login'
     | '/auth/register'
     | '/auth/request-password-change'
@@ -136,9 +156,11 @@ export interface FileRouteTypes {
     | '/tests/create'
     | '/profile/'
     | '/tests/'
+    | '/users/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/visit-card/$id'
     | '/auth/login'
     | '/auth/register'
     | '/auth/request-password-change'
@@ -147,11 +169,13 @@ export interface FileRouteTypes {
     | '/tests/create'
     | '/profile'
     | '/tests'
+    | '/users'
   id:
     | '__root__'
     | '/_non-protected'
     | '/_protected'
     | '/_protected/_sidebar'
+    | '/visit-card/$id'
     | '/_non-protected/auth/login'
     | '/_non-protected/auth/register'
     | '/_non-protected/auth/request-password-change'
@@ -161,11 +185,13 @@ export interface FileRouteTypes {
     | '/_protected/_sidebar/tests/create'
     | '/_protected/_sidebar/profile/'
     | '/_protected/_sidebar/tests/'
+    | '/_protected/_sidebar/users/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   NonProtectedRoute: typeof NonProtectedRouteWithChildren
   ProtectedRoute: typeof ProtectedRouteWithChildren
+  VisitCardIdRoute: typeof VisitCardIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -182,6 +208,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof NonProtectedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/visit-card/$id': {
+      id: '/visit-card/$id'
+      path: '/visit-card/$id'
+      fullPath: '/visit-card/$id'
+      preLoaderRoute: typeof VisitCardIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_protected/_sidebar': {
@@ -218,6 +251,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/auth/login'
       preLoaderRoute: typeof NonProtectedAuthLoginRouteImport
       parentRoute: typeof NonProtectedRoute
+    }
+    '/_protected/_sidebar/users/': {
+      id: '/_protected/_sidebar/users/'
+      path: '/users'
+      fullPath: '/users/'
+      preLoaderRoute: typeof ProtectedSidebarUsersIndexRouteImport
+      parentRoute: typeof ProtectedSidebarRoute
     }
     '/_protected/_sidebar/tests/': {
       id: '/_protected/_sidebar/tests/'
@@ -285,6 +325,7 @@ interface ProtectedSidebarRouteChildren {
   ProtectedSidebarTestsCreateRoute: typeof ProtectedSidebarTestsCreateRoute
   ProtectedSidebarProfileIndexRoute: typeof ProtectedSidebarProfileIndexRoute
   ProtectedSidebarTestsIndexRoute: typeof ProtectedSidebarTestsIndexRoute
+  ProtectedSidebarUsersIndexRoute: typeof ProtectedSidebarUsersIndexRoute
 }
 
 const ProtectedSidebarRouteChildren: ProtectedSidebarRouteChildren = {
@@ -292,6 +333,7 @@ const ProtectedSidebarRouteChildren: ProtectedSidebarRouteChildren = {
   ProtectedSidebarTestsCreateRoute: ProtectedSidebarTestsCreateRoute,
   ProtectedSidebarProfileIndexRoute: ProtectedSidebarProfileIndexRoute,
   ProtectedSidebarTestsIndexRoute: ProtectedSidebarTestsIndexRoute,
+  ProtectedSidebarUsersIndexRoute: ProtectedSidebarUsersIndexRoute,
 }
 
 const ProtectedSidebarRouteWithChildren =
@@ -312,6 +354,7 @@ const ProtectedRouteWithChildren = ProtectedRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   NonProtectedRoute: NonProtectedRouteWithChildren,
   ProtectedRoute: ProtectedRouteWithChildren,
+  VisitCardIdRoute: VisitCardIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

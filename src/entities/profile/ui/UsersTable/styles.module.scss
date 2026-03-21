@@ -1,0 +1,28 @@
+.status-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dot {
+  height: 5px;
+  width: 5px;
+  border-radius: 100%;
+}
+
+.expired {
+  background-color: var(--destructive);
+}
+
+.active {
+  background-color: var(--primary);
+}
+
+.row {
+  cursor: pointer;
+  transition: 500ms background-color;
+}
+
+.selected {
+  background-color: var(--selected-row);
+}

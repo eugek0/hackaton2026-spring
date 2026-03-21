@@ -7,8 +7,10 @@ import styles from "./styles.module.scss";
 export const ProfilePage: FC = () => {
   return (
     <div className={styles["container"]}>
-      <ProfileCard />
-      <ProfileQrCodeBlock />
+      <div className={styles["leftColumn"]}>
+        <ProfileCard />
+        <ProfileQrCodeBlock />
+      </div>
       <EditAbout />
     </div>
   );

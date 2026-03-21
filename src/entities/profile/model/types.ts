@@ -7,3 +7,12 @@ export interface Profile {
 export interface GetProfileMethodResponse {
   user: Profile;
 }
+
+export interface ProfileEditorStore {
+  about: string;
+  setAbout: (value: string) => void;
+}
+
+export interface EditAvatarPayload {
+  file: File;
+}

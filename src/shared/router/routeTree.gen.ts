@@ -16,7 +16,9 @@ import { Route as ProtectedSidebarIndexRouteImport } from './../../app/routes/_p
 import { Route as NonProtectedAuthRequestPasswordChangeRouteImport } from './../../app/routes/_non-protected/auth/request-password-change'
 import { Route as NonProtectedAuthRegisterRouteImport } from './../../app/routes/_non-protected/auth/register'
 import { Route as NonProtectedAuthLoginRouteImport } from './../../app/routes/_non-protected/auth/login'
+import { Route as ProtectedSidebarTestsIndexRouteImport } from './../../app/routes/_protected/_sidebar/tests/index'
 import { Route as ProtectedSidebarProfileIndexRouteImport } from './../../app/routes/_protected/_sidebar/profile/index'
+import { Route as ProtectedSidebarTestsCreateRouteImport } from './../../app/routes/_protected/_sidebar/tests/create'
 import { Route as NonProtectedAuthVerifyEmailActivationRouteImport } from './../../app/routes/_non-protected/auth/verify-email.$activation'
 import { Route as NonProtectedAuthChangePasswordActivationRouteImport } from './../../app/routes/_non-protected/auth/change-password.$activation'
 
@@ -54,10 +56,22 @@ const NonProtectedAuthLoginRoute = NonProtectedAuthLoginRouteImport.update({
   path: '/auth/login',
   getParentRoute: () => NonProtectedRoute,
 } as any)
+const ProtectedSidebarTestsIndexRoute =
+  ProtectedSidebarTestsIndexRouteImport.update({
+    id: '/tests/',
+    path: '/tests/',
+    getParentRoute: () => ProtectedSidebarRoute,
+  } as any)
 const ProtectedSidebarProfileIndexRoute =
   ProtectedSidebarProfileIndexRouteImport.update({
     id: '/profile/',
     path: '/profile/',
+    getParentRoute: () => ProtectedSidebarRoute,
+  } as any)
+const ProtectedSidebarTestsCreateRoute =
+  ProtectedSidebarTestsCreateRouteImport.update({
+    id: '/tests/create',
+    path: '/tests/create',
     getParentRoute: () => ProtectedSidebarRoute,
   } as any)
 const NonProtectedAuthVerifyEmailActivationRoute =
@@ -80,7 +94,9 @@ export interface FileRoutesByFullPath {
   '/auth/request-password-change': typeof NonProtectedAuthRequestPasswordChangeRoute
   '/auth/change-password/$activation': typeof NonProtectedAuthChangePasswordActivationRoute
   '/auth/verify-email/$activation': typeof NonProtectedAuthVerifyEmailActivationRoute
+  '/tests/create': typeof ProtectedSidebarTestsCreateRoute
   '/profile/': typeof ProtectedSidebarProfileIndexRoute
+  '/tests/': typeof ProtectedSidebarTestsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof ProtectedSidebarIndexRoute
@@ -89,7 +105,9 @@ export interface FileRoutesByTo {
   '/auth/request-password-change': typeof NonProtectedAuthRequestPasswordChangeRoute
   '/auth/change-password/$activation': typeof NonProtectedAuthChangePasswordActivationRoute
   '/auth/verify-email/$activation': typeof NonProtectedAuthVerifyEmailActivationRoute
+  '/tests/create': typeof ProtectedSidebarTestsCreateRoute
   '/profile': typeof ProtectedSidebarProfileIndexRoute
+  '/tests': typeof ProtectedSidebarTestsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -102,7 +120,9 @@ export interface FileRoutesById {
   '/_protected/_sidebar/': typeof ProtectedSidebarIndexRoute
   '/_non-protected/auth/change-password/$activation': typeof NonProtectedAuthChangePasswordActivationRoute
   '/_non-protected/auth/verify-email/$activation': typeof NonProtectedAuthVerifyEmailActivationRoute
+  '/_protected/_sidebar/tests/create': typeof ProtectedSidebarTestsCreateRoute
   '/_protected/_sidebar/profile/': typeof ProtectedSidebarProfileIndexRoute
+  '/_protected/_sidebar/tests/': typeof ProtectedSidebarTestsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -113,7 +133,9 @@ export interface FileRouteTypes {
     | '/auth/request-password-change'
     | '/auth/change-password/$activation'
     | '/auth/verify-email/$activation'
+    | '/tests/create'
     | '/profile/'
+    | '/tests/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -122,7 +144,9 @@ export interface FileRouteTypes {
     | '/auth/request-password-change'
     | '/auth/change-password/$activation'
     | '/auth/verify-email/$activation'
+    | '/tests/create'
     | '/profile'
+    | '/tests'
   id:
     | '__root__'
     | '/_non-protected'
@@ -134,7 +158,9 @@ export interface FileRouteTypes {
     | '/_protected/_sidebar/'
     | '/_non-protected/auth/change-password/$activation'
     | '/_non-protected/auth/verify-email/$activation'
+    | '/_protected/_sidebar/tests/create'
     | '/_protected/_sidebar/profile/'
+    | '/_protected/_sidebar/tests/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -193,11 +219,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NonProtectedAuthLoginRouteImport
       parentRoute: typeof NonProtectedRoute
     }
+    '/_protected/_sidebar/tests/': {
+      id: '/_protected/_sidebar/tests/'
+      path: '/tests'
+      fullPath: '/tests/'
+      preLoaderRoute: typeof ProtectedSidebarTestsIndexRouteImport
+      parentRoute: typeof ProtectedSidebarRoute
+    }
     '/_protected/_sidebar/profile/': {
       id: '/_protected/_sidebar/profile/'
       path: '/profile'
       fullPath: '/profile/'
       preLoaderRoute: typeof ProtectedSidebarProfileIndexRouteImport
+      parentRoute: typeof ProtectedSidebarRoute
+    }
+    '/_protected/_sidebar/tests/create': {
+      id: '/_protected/_sidebar/tests/create'
+      path: '/tests/create'
+      fullPath: '/tests/create'
+      preLoaderRoute: typeof ProtectedSidebarTestsCreateRouteImport
       parentRoute: typeof ProtectedSidebarRoute
     }
     '/_non-protected/auth/verify-email/$activation': {
@@ -242,12 +282,16 @@ const NonProtectedRouteWithChildren = NonProtectedRoute._addFileChildren(
 
 interface ProtectedSidebarRouteChildren {
   ProtectedSidebarIndexRoute: typeof ProtectedSidebarIndexRoute
+  ProtectedSidebarTestsCreateRoute: typeof ProtectedSidebarTestsCreateRoute
   ProtectedSidebarProfileIndexRoute: typeof ProtectedSidebarProfileIndexRoute
+  ProtectedSidebarTestsIndexRoute: typeof ProtectedSidebarTestsIndexRoute
 }
 
 const ProtectedSidebarRouteChildren: ProtectedSidebarRouteChildren = {
   ProtectedSidebarIndexRoute: ProtectedSidebarIndexRoute,
+  ProtectedSidebarTestsCreateRoute: ProtectedSidebarTestsCreateRoute,
   ProtectedSidebarProfileIndexRoute: ProtectedSidebarProfileIndexRoute,
+  ProtectedSidebarTestsIndexRoute: ProtectedSidebarTestsIndexRoute,
 }
 
 const ProtectedSidebarRouteWithChildren =

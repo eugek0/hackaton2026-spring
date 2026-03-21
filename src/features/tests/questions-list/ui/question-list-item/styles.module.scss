@@ -1,0 +1,19 @@
+.container {
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--card);
+    border-radius: 8px;
+    cursor: grab;
+
+    .titleContainer {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+
+        .icon {
+            color: var(--primary-text);
+        }
+    }
+}

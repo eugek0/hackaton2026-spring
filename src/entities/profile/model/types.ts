@@ -12,7 +12,7 @@ export interface Profile {
 
 export interface UserForManagement extends Omit<Profile, "id"> {
   userId: string;
-  expiresAt: Date;
+  expiresAt: string;
   isExpired: boolean;
 }
 
@@ -54,7 +54,7 @@ export interface EditUserPayload extends Omit<
   "password" | "expiresAt"
 > {
   userId: string;
-  expiresAt?: Date | null;
+  expiresAt?: string | null;
 }
 
 export interface BanUserPayload {

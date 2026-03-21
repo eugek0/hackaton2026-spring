@@ -28,14 +28,12 @@ const QuestionList: FC = () => {
 
             <Input
                 placeholder="Поиск вопроса"
-                // icon={<LucideSearch size={16} />}
                 {...register("search")}
             />
 
             {filteredQuestions.map((quest) => (
                 <QuestionListItem
-                    icon={quest.icon}
-                    name={quest.name}
+                    {...quest}
                     key={quest.type}
                 />
             ))}

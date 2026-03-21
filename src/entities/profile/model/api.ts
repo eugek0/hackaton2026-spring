@@ -1,9 +1,11 @@
 import { transport } from "@/shared/transport";
 import type { MutationMethod, QueryMethod } from "@/shared/types";
 import type {
+  CreateUserPayload,
   EditAvatarPayload,
   EditUserInfoByUserPayload,
   GetProfileMethodResponse,
+  GetUsersResponse,
 } from "./types";
 
 export const getProfileMethod: QueryMethod<
@@ -24,3 +26,9 @@ export const editUserInfoByUserMutation: MutationMethod<
   EditUserInfoByUserPayload,
   void
 > = (payload) => transport.patch("/auth/edit-by-user", payload);
+
+export const getUsersMethod: QueryMethod<void, GetUsersResponse> = () =>
+  transport.get("/auth/get-all-users");
+
+export const createUserMethod: MutationMethod<CreateUserPayload, void> = () =>
+  transport.post("/auth/create-user");

@@ -42,7 +42,7 @@ export const AppSidebar: FC = () => {
                 <span>Мои Опросники</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
-            {profile?.role === "admin" && (
+            {profile?.roles.includes("ADMIN") && (
               <SidebarMenuItem>
                 <Link to="/users">
                   <SidebarMenuButton className={styles.sidebarMenuButton}>

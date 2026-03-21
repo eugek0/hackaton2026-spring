@@ -31,7 +31,7 @@ export const MyProfileBadge: FC = () => {
         className={styles["content"]}
       >
         <DropdownMenuGroup>
-          {profile?.role === "user" && (
+          {profile?.roles.includes("USER") && (
             <DropdownMenuLabel>
               <Link to="/profile">
                 <div className={styles["account"]}>

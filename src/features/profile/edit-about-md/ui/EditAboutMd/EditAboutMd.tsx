@@ -32,7 +32,9 @@ export type TabsMode = "preview" | "editor";
 export const EditAboutMd: FC<EditAboutMdProps> = ({ className }) => {
   const { data: profile } = useGetProfileQuery();
 
-  const [mode, setMode] = useState<TabsMode>("preview");
+  const [mode, setMode] = useState<TabsMode>(
+    profile?.about ? "preview" : "editor",
+  );
 
   const about = useProfileEditor((store) => store.about);
   const setAbout = useProfileEditor((store) => store.setAbout);

@@ -21,7 +21,7 @@ export const ProfileDescription: FC = () => {
         <FieldLabel htmlFor="fio">Фамилия, имя и отчество</FieldLabel>
         <InputGroup>
           <InputGroupInput id="fio" value={fio} disabled />
-          <InputGroupAddon>
+          <InputGroupAddon align="inline-end">
             <Lock />
           </InputGroupAddon>
         </InputGroup>
@@ -30,7 +30,7 @@ export const ProfileDescription: FC = () => {
         <FieldLabel htmlFor="email">Электронная почта</FieldLabel>
         <InputGroup>
           <InputGroupInput id="email" value={profile?.email} disabled />
-          <InputGroupAddon>
+          <InputGroupAddon align="inline-end">
             <Lock />
           </InputGroupAddon>
         </InputGroup>
@@ -39,7 +39,7 @@ export const ProfileDescription: FC = () => {
         <FieldLabel htmlFor="phone">Номер телефона</FieldLabel>
         <InputGroup>
           <InputGroupInput id="phone" value={profile?.phone} disabled />
-          <InputGroupAddon>
+          <InputGroupAddon align="inline-end">
             <Lock />
           </InputGroupAddon>
         </InputGroup>

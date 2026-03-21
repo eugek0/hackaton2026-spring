@@ -2,7 +2,8 @@
   white-space: pre-wrap;
   margin: 1px;
   padding: 10px;
-  background-color: color-mix(in oklab, var(--input) 30%, transparent);
-  outline: 1px solid color-mix(in oklab, var(--ring) 50%, transparent);
+  /* background-color: color-mix(in oklab, var(--input) 30%, transparent); */
+  background-color: transparent;
+  /* outline: 1px solid color-mix(in oklab, var(--ring) 50%, transparent); */
   border-radius: var(--radius);
 }

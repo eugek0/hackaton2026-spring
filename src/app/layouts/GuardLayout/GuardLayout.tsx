@@ -5,30 +5,30 @@ import { FullscreenLoader } from "@/shared/ui";
 import ChatButton from "@/widgets/ai-assistant/chat/ui/ChatButton/ChatButton";
 
 export interface GuardLayoutProps {
-    mode: GuardLayoutMode;
+  mode: GuardLayoutMode;
 }
 
 export type GuardLayoutMode = "protected" | "non-protected";
 
 export const GuardLayout: FC<GuardLayoutProps> = ({ mode }) => {
-    const { data: profile, isLoading } = useGetProfileQuery();
+  const { data: profile, isLoading } = useGetProfileQuery();
 
-    if (isLoading) {
-        return <FullscreenLoader />;
-    }
+  if (isLoading) {
+    return <FullscreenLoader />;
+  }
 
-    if (mode === "protected" && !profile) {
-        return <Navigate to="/auth/login" />;
-    }
+  if (mode === "protected" && !profile) {
+    return <Navigate to="/auth/login" />;
+  }
 
-    if (mode === "non-protected" && profile) {
-        return <Navigate to="/" />;
-    }
+  if (mode === "non-protected" && profile) {
+    return <Navigate to="/" />;
+  }
 
-    return (
-        <>
-            <Outlet />
-            <ChatButton />
-        </>
-    );
+  return (
+    <>
+      <Outlet />
+      <ChatButton />
+    </>
+  );
 };

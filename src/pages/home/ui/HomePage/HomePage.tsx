@@ -1,6 +1,17 @@
 import type { FC } from "react";
-import { MyProfileBadge } from "@/widgets/profile/my-profile-badge";
+import { AppSidebar, SidebarTriggerButton } from "@/widgets/sidebar";
+import { SidebarProvider, SidebarInset } from "@/shared/shadcn";
 
 export const HomePage: FC = () => {
-  return <MyProfileBadge />;
+  return (
+    <SidebarProvider defaultOpen={false}>
+      <AppSidebar />
+
+      <SidebarInset>
+        <header>
+          <SidebarTriggerButton />
+        </header>
+      </SidebarInset>
+    </SidebarProvider>
+  );
 };

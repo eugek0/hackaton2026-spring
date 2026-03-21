@@ -13,7 +13,7 @@ export const ProfileBadge: FC<ProfileBadgeProps> = ({ profile }) => {
       <Avatar>
         <AvatarFallback>{profile.email[0]?.toUpperCase()}</AvatarFallback>
       </Avatar>
-      <span>{profile.email}</span>
+      <span className={styles["email"]}>{profile.email}</span>
     </div>
   );
 };

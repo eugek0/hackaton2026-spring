@@ -52,12 +52,6 @@ export const AppSidebar: FC = () => {
                 </Link>
               </SidebarMenuItem>
             )}
-            <SidebarMenuItem>
-              <SidebarMenuButton className={styles.sidebarMenuButton}>
-                <Settings />
-                <span>Профиль</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
           </SidebarMenu>
         </SidebarContent>
         <SidebarFooter className={styles.sidebarFooter}>

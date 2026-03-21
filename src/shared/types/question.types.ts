@@ -1,9 +1,11 @@
 export interface QuestionI {
-  order: number;
+  order?: number;
   text: string;
   type: QuestionType;
   options?: QuestionOptionI[];
   anwer?: string;
+  id: string
+  is_required: boolean
 }
 
 export type QuestionType =

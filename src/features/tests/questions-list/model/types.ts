@@ -18,14 +18,18 @@ export type QuestionSearchForm = {
 
 export interface QuestionState {
     questionList: QuestionI[]
+    selectedQuestion: QuestionI | null
 }
 
 export interface QuestionStoreActions {
-    addQuestion: (question: QuestionI) => void 
+    addQuestion: (question: QuestionI) => void
+    selectQuestion: (id: QuestionI) => void 
+    updateSelectedQuestion: (data: Partial<QuestionI>) => void;
 }
 
 export interface QuestionStore extends QuestionStoreActions, QuestionState {}
 
 export interface PropertiesSettingsForm {
   textQuestion: string
+  isRequired: boolean
 }

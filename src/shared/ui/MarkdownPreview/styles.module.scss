@@ -2,6 +2,8 @@
   white-space: pre-wrap;
   margin: 1px;
   padding: 10px;
+  flex: 1;
+  overflow-y: auto;
   /* background-color: color-mix(in oklab, var(--input) 30%, transparent); */
   background-color: transparent;
   /* outline: 1px solid color-mix(in oklab, var(--ring) 50%, transparent); */

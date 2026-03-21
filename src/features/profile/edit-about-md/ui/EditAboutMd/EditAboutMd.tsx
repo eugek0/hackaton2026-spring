@@ -13,6 +13,7 @@ import {
 } from "@uiw/react-md-editor";
 import { AppWindowIcon, Code } from "lucide-react";
 import {
+  cn,
   Tabs,
   TabsContent,
   TabsList,
@@ -73,7 +74,10 @@ export const EditAboutMd: FC<EditAboutMdProps> = ({ className }) => {
             onKeyDown={onKeyDown}
           />
         </TabsContent>
-        <TabsContent className={styles["tab-content"]} value="preview">
+        <TabsContent
+          className={cn(styles["tab-content"], styles["preview"])}
+          value="preview"
+        >
           <MarkdownPreview source={about} />
         </TabsContent>
       </Tabs>

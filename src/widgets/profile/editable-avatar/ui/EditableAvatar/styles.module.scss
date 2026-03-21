@@ -1,0 +1,20 @@
+.container {
+  position: relative;
+  height: fit-content;
+}
+
+.avatar {
+  height: 100px;
+  width: 100px;
+}
+
+.fallback {
+  font-size: 20px;
+}
+
+.edit-avatar {
+  outline: 5px solid var(--background);
+  position: absolute;
+  bottom: 0;
+  right: 0;
+}

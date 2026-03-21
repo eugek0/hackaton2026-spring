@@ -47,3 +47,7 @@ export interface CreateUserPayload {
   password: string;
   expiresAt: Date;
 }
+
+export interface BanUserPayload {
+  userId: string;
+}

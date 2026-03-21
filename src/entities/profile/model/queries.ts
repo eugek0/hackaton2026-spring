@@ -1,5 +1,11 @@
-import { useQuery, useMutation } from "@tanstack/react-query";
-import { createUserMethod, getProfileById, getProfileMethod, getUsersMethod } from "./api";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import {
+  blockUserMethod,
+  createUserMethod,
+  getProfileById,
+  getProfileMethod,
+  getUsersMethod,
+} from "./api";
 
 export const useGetProfileQuery = () => {
   return useQuery({
@@ -28,8 +34,8 @@ export const useGetUsersQuery = () => {
 export const useCreateUserMutation = () => {
   return useMutation({
     mutationFn: createUserMethod,
-  })
-}
+  });
+};
 
 export const useGetProfileByIdQuery = (id: string) => {
   return useQuery({
@@ -40,5 +46,16 @@ export const useGetProfileByIdQuery = (id: string) => {
     staleTime: 60_000,
     refetchOnWindowFocus: false,
     retry: false,
+  });
+};
+
+export const useBlockUserMutation = () => {
+  const query = useQueryClient();
+
+  return useMutation({
+    mutationFn: blockUserMethod,
+    onSuccess: () => {
+      query.invalidateQueries({ queryKey: ["users"] });
+    },
   });
 };

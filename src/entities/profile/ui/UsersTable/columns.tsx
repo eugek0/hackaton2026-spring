@@ -1,6 +1,15 @@
 import type { ColumnDef } from "@tanstack/react-table";
-import { cn } from "@/shared/shadcn";
+import { Edit, Ellipsis } from "lucide-react";
+import {
+  Button,
+  cn,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/shared/shadcn";
 import type { UserForManagement } from "../../model/types";
+import { BlockUser } from "@/features/profile/block-user";
 import styles from "./styles.module.scss";
 
 export const COLUMNS: ColumnDef<UserForManagement>[] = [
@@ -39,5 +48,22 @@ export const COLUMNS: ColumnDef<UserForManagement>[] = [
           <span>Аккаунт активен</span>
         </div>
       ),
+  },
+  {
+    accessorKey: "actions",
+    header: "",
+    cell: (props) => (
+      <div className={styles["centered"]}>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button icon={<Ellipsis />} variant="ghost" size="sm" />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent>
+            <DropdownMenuItem icon={<Edit />}>Редактировать</DropdownMenuItem>
+            <BlockUser userId={props.row.original.userId} />
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
+    ),
   },
 ];

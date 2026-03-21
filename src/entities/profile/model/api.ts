@@ -1,6 +1,7 @@
 import { transport } from "@/shared/transport";
 import type { MutationMethod, QueryMethod } from "@/shared/types";
 import type {
+  BanUserPayload,
   CreateUserPayload,
   EditAvatarPayload,
   EditUserInfoByUserPayload,
@@ -36,3 +37,6 @@ export const createUserMethod: MutationMethod<CreateUserPayload, void> = () =>
 export const getProfileById: QueryMethod<string, GetProfileMethodResponse> = (
   id,
 ) => transport.get(`/auth/one-user?userId=${id}`);
+
+export const blockUserMethod: MutationMethod<BanUserPayload, void> = (payload) =>
+  transport.patch("/auth/ban-user", payload);

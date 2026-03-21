@@ -12,3 +12,14 @@
 .tab-content {
   height: 100%;
 }
+
+.preview {
+  display: flex;
+  overflow-y: hidden;
+  height: 100%;
+}
+
+.tabs-list {
+  display: flex;
+  justify-content: space-between;
+}

@@ -1,6 +1,7 @@
 import {
   useEffect,
   useRef,
+  useState,
   type ChangeEventHandler,
   type FC,
   type KeyboardEventHandler,
@@ -20,25 +21,26 @@ import {
   TabsTrigger,
   Textarea,
 } from "@/shared/shadcn";
-import { useProfileEditor } from "@/entities/profile";
+import { useGetProfileQuery, useProfileEditor } from "@/entities/profile";
 import styles from "./styles.module.scss";
 import { MarkdownPreview } from "@/shared/ui";
 import type { EditAboutMdProps } from "./types";
+import { EditUserInfoByUser } from "@/features/profile/edit-user-info-by-user";
+
+export type TabsMode = "preview" | "editor";
 
 export const EditAboutMd: FC<EditAboutMdProps> = ({ className }) => {
+  const { data: profile } = useGetProfileQuery();
+
+  const [mode, setMode] = useState<TabsMode>(
+    profile?.about ? "preview" : "editor",
+  );
+
   const about = useProfileEditor((store) => store.about);
   const setAbout = useProfileEditor((store) => store.setAbout);
 
   const textareaRef = useRef(null);
   const orchestratorRef = useRef<TextAreaCommandOrchestrator>(null);
-
-  useEffect(() => {
-    if (textareaRef.current) {
-      orchestratorRef.current = new TextAreaCommandOrchestrator(
-        textareaRef.current,
-      );
-    }
-  }, []);
 
   const onKeyDown: KeyboardEventHandler<HTMLTextAreaElement> = (event) => {
     handleKeyDown(event, 2, false);
@@ -48,23 +50,46 @@ export const EditAboutMd: FC<EditAboutMdProps> = ({ className }) => {
     }
   };
 
+  const onModeChange = (mode: string) => {
+    setMode(mode as TabsMode);
+  };
+
   const onChange: ChangeEventHandler<HTMLTextAreaElement> = (event) => {
     setAbout(event.target.value);
   };
 
+  useEffect(() => {
+    setAbout(profile?.about ?? "");
+  }, [profile, setAbout]);
+
+  useEffect(() => {
+    if (textareaRef.current) {
+      orchestratorRef.current = new TextAreaCommandOrchestrator(
+        textareaRef.current,
+      );
+    }
+  }, []);
+
   return (
     <div className={className}>
-      <Tabs className={styles["tabs"]} defaultValue="editor">
-        <TabsList>
-          <TabsTrigger value="editor">
-            <Code />
-            Редактор
-          </TabsTrigger>
-          <TabsTrigger value="preview">
-            <AppWindowIcon />
-            Просмотр
-          </TabsTrigger>
-        </TabsList>
+      <Tabs
+        className={styles["tabs"]}
+        onValueChange={onModeChange}
+        value={mode}
+      >
+        <div className={styles["tabs-list"]}>
+          <TabsList>
+            <TabsTrigger value="preview">
+              <AppWindowIcon />
+              Просмотр
+            </TabsTrigger>
+            <TabsTrigger value="editor">
+              <Code />
+              Редактор
+            </TabsTrigger>
+          </TabsList>
+          {mode === "editor" && <EditUserInfoByUser />}
+        </div>
         <TabsContent className={styles["tab-content"]} value="editor">
           <Textarea
             className={styles["editor"]}

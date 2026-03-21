@@ -1,0 +1,31 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+}
+
+.option {
+  width: 100%;
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 22px;
+  border-radius: 18px;
+  background-color: #121819;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  box-sizing: border-box;
+}
+
+.radio {
+  flex-shrink: 0;
+}
+
+.optionLabel {
+  flex: 1;
+  cursor: pointer;
+  color: #f3f7f4;
+  font-size: 16px;
+  line-height: 1.4;
+}

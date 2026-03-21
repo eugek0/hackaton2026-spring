@@ -21,6 +21,7 @@ export type QuestionType =
 
 export interface QuestionOptionI {
   text: string;
+  id: string
   metriks: QuestionMetriksI[];
 }
 

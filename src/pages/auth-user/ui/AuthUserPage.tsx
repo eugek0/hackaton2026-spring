@@ -30,8 +30,6 @@ export interface AuthUserPageProps {
 }
 
 export const AuthUserPage: FC<AuthUserPageProps> = ({ token }) => {
-  const mockMode = false;
-
   const { data, isLoading, isError } = useCheckGuestLinkQuery(token);
 
   const { mutateAsync: registerGuest, isPending: isRegisterPending } =
@@ -42,23 +40,9 @@ export const AuthUserPage: FC<AuthUserPageProps> = ({ token }) => {
 
   const [isAlreadyPassedAfterRegister, setIsAlreadyPassedAfterRegister] =
     useState(false);
-
   const [alreadyPassedMessage, setAlreadyPassedMessage] = useState(
     "Повторное прохождение для этой ссылки недоступно.",
   );
-
-  const mockedData = {
-    TestID: "4e508f0e-c286-46a4-80e5-6e4383a8e6dd",
-    GuestFound: true,
-    GuestID: "mock-guest-id",
-    CanRegister: false,
-    CanStart: true,
-    AlreadyPassed: false,
-    HasActiveAttempt: false,
-    Message: "guest can start",
-  };
-
-  const currentData = mockMode ? mockedData : data;
 
   const {
     register,
@@ -73,14 +57,6 @@ export const AuthUserPage: FC<AuthUserPageProps> = ({ token }) => {
   const navigate = useNavigate();
 
   const handleStartTest = async (testId: string) => {
-    if (mockMode) {
-      navigate({
-        to: "/attempt/$attemptId",
-        params: { attemptId: "mock-attempt-id" },
-      });
-      return;
-    }
-
     const startResponse = await startTest({
       test_id: testId,
     });
@@ -107,12 +83,6 @@ export const AuthUserPage: FC<AuthUserPageProps> = ({ token }) => {
       email: values.email,
     };
 
-    if (mockMode) {
-      console.log("mock register payload:", payload);
-      await handleStartTest(mockedData.TestID);
-      return;
-    }
-
     const registerResponse = await registerGuest(payload);
 
     if (!registerResponse.data?.CanStart) {
@@ -127,19 +97,15 @@ export const AuthUserPage: FC<AuthUserPageProps> = ({ token }) => {
     await handleStartTest(registerResponse.data.TestID);
   };
 
-  if (!mockMode && isLoading) {
+  if (isLoading) {
     return <div>Loading...</div>;
   }
 
-  if (!mockMode && (isError || !data)) {
+  if (isError || !data) {
     return <div>Ссылка недействительна</div>;
   }
 
-  if (!currentData) {
-    return <div>Ссылка недействительна</div>;
-  }
-
-  if (currentData.AlreadyPassed || isAlreadyPassedAfterRegister) {
+  if (data.AlreadyPassed || isAlreadyPassedAfterRegister) {
     return (
       <div className={styles.page}>
         <div className={styles.card}>
@@ -150,7 +116,7 @@ export const AuthUserPage: FC<AuthUserPageProps> = ({ token }) => {
     );
   }
 
-  if (currentData.HasActiveAttempt) {
+  if (data.HasActiveAttempt) {
     return (
       <div className={styles.page}>
         <div className={styles.card}>
@@ -162,7 +128,7 @@ export const AuthUserPage: FC<AuthUserPageProps> = ({ token }) => {
             className={styles.submitButton}
             type="button"
             loading={isStartPending}
-            onClick={() => handleStartTest(currentData.TestID)}
+            onClick={() => handleStartTest(data.TestID)}
           >
             Перейти к тесту
             <ArrowRight className={styles.submitIcon} />
@@ -172,17 +138,17 @@ export const AuthUserPage: FC<AuthUserPageProps> = ({ token }) => {
     );
   }
 
-  if (!currentData.CanRegister && currentData.CanStart) {
+  if (!data.CanRegister && data.CanStart) {
     return (
       <div className={styles.page}>
         <div className={styles.card}>
           <h1 className={styles.title}>Доступ к тесту открыт</h1>
-          <p className={styles.description}>{currentData.Message}</p>
+          <p className={styles.description}>{data.Message}</p>
           <Button
             className={styles.submitButton}
             type="button"
             loading={isStartPending}
-            onClick={() => handleStartTest(currentData.TestID)}
+            onClick={() => handleStartTest(data.TestID)}
           >
             Начать тестирование
             <ArrowRight className={styles.submitIcon} />

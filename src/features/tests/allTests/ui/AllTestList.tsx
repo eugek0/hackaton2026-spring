@@ -47,6 +47,7 @@ const AllTestList: FC = () => {
                             }}
                             variant="ghost"
                             loading={isPending}
+                            disabled={test.status !== 'published'}
                         >
                             <Forward />
                         </Button>

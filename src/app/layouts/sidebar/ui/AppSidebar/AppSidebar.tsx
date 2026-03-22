@@ -29,7 +29,8 @@ export const AppSidebar: FC = () => {
               <Dna className={styles.sidebarLogoIconSvg} />
             </div>
             <h1 className={styles.sidebarLogoTitle}>
-              Проф<span className={styles.sidebarLogoAccent}>ДНК</span>
+              Проф
+              <span className={styles.sidebarLogoAccent}>ДНК</span>
             </h1>
           </div>
         </SidebarHeader>
@@ -37,10 +38,12 @@ export const AppSidebar: FC = () => {
         <SidebarContent>
           <SidebarMenu className={styles.menu}>
             <SidebarMenuItem>
-              <SidebarMenuButton className={styles.sidebarMenuButton}>
-                <ListCheck />
-                <span>Мои Опросники</span>
-              </SidebarMenuButton>
+              <Link to="/tests">
+                <SidebarMenuButton className={styles.sidebarMenuButton}>
+                  <ListCheck />
+                  <span>Мои Опросники</span>
+                </SidebarMenuButton>
+              </Link>
             </SidebarMenuItem>
             {profile?.roles.includes("ADMIN") && (
               <SidebarMenuItem>

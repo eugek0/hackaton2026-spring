@@ -2,6 +2,9 @@
   position: relative;
   height: 100vh;
   padding: 30px;
+  box-sizing: border-box;
+  overflow: hidden;
+  min-height: 0;
 }
 
 .sidebar {

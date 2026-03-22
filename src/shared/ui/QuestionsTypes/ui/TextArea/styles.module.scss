@@ -1,0 +1,20 @@
+.textarea {
+  width: 100%;
+  min-height: 140px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background-color: #121819;
+  color: #f3f7f4;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.textarea::placeholder {
+  color: rgba(243, 247, 244, 0.45);
+}
+
+.textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+}

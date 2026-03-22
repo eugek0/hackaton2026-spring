@@ -1,6 +1,10 @@
 import { create, type StateCreator } from "zustand";
 import type { QuestionState, QuestionStore } from "./types";
-import type { QuestionI, QuestionOptionI } from "@/shared/types/question.types";
+import type {
+    QuestionI,
+    QuestionMetriksI,
+    QuestionOptionI,
+} from "@/shared/types/question.types";
 
 const initialState: QuestionState = {
     questionList: [],
@@ -89,6 +93,94 @@ const questionStore: StateCreator<QuestionStore> = (set) => ({
                     state.selectedQuestion.options?.filter(
                         (opt) => opt.id !== id,
                     ) ?? [],
+            };
+
+            return {
+                selectedQuestion: updatedQuestion,
+                questionList: state.questionList.map((q) =>
+                    q.id === updatedQuestion.id ? updatedQuestion : q,
+                ),
+            };
+        }),
+    addMetric: (optionId, data) =>
+        set((state) => {
+            if (!state.selectedQuestion) return state;
+
+            const newMetric: QuestionMetriksI = {
+                id: crypto.randomUUID(),
+                text: data.text ?? "",
+                value: data.value ?? 0,
+            };
+
+            const updatedOptions = (state.selectedQuestion.options ?? []).map(
+                (opt) =>
+                    opt.id === optionId
+                        ? {
+                              ...opt,
+                              metriks: [...opt.metriks, newMetric],
+                          }
+                        : opt,
+            );
+
+            const updatedQuestion: QuestionI = {
+                ...state.selectedQuestion,
+                options: updatedOptions,
+            };
+
+            return {
+                selectedQuestion: updatedQuestion,
+                questionList: state.questionList.map((q) =>
+                    q.id === updatedQuestion.id ? updatedQuestion : q,
+                ),
+            };
+        }),
+    removeMetric: (optionId, metricId) =>
+        set((state) => {
+            if (!state.selectedQuestion) return state;
+
+            const updatedOptions = (state.selectedQuestion.options ?? []).map(
+                (opt) =>
+                    opt.id === optionId
+                        ? {
+                              ...opt,
+                              metriks: opt.metriks.filter(
+                                  (m) => m.id !== metricId,
+                              ),
+                          }
+                        : opt,
+            );
+
+            const updatedQuestion: QuestionI = {
+                ...state.selectedQuestion,
+                options: updatedOptions,
+            };
+
+            return {
+                selectedQuestion: updatedQuestion,
+                questionList: state.questionList.map((q) =>
+                    q.id === updatedQuestion.id ? updatedQuestion : q,
+                ),
+            };
+        }),
+    updateMetric: (optionId, metricId, data) =>
+        set((state) => {
+            if (!state.selectedQuestion) return state;
+
+            const updatedOptions = (state.selectedQuestion.options ?? []).map(
+                (opt) =>
+                    opt.id === optionId
+                        ? {
+                              ...opt,
+                              metriks: opt.metriks.map((m) =>
+                                  m.id === metricId ? { ...m, ...data } : m,
+                              ),
+                          }
+                        : opt,
+            );
+
+            const updatedQuestion: QuestionI = {
+                ...state.selectedQuestion,
+                options: updatedOptions,
             };
 
             return {

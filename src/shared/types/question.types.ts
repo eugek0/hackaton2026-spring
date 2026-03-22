@@ -26,6 +26,7 @@ export interface QuestionOptionI {
 }
 
 export interface QuestionMetriksI {
+  id: string;
   text: string;
   value: number;
 }

@@ -1,5 +1,6 @@
 import type {
     QuestionI,
+    QuestionMetriksI,
     QuestionOptionI,
     QuestionType,
 } from "@/shared/types/question.types";
@@ -32,6 +33,13 @@ export interface QuestionStoreActions {
     addOption: () => void;
     removeOption: (id: string) => void;
     updateSelectedOption: (id: string, data: Partial<QuestionOptionI>) => void;
+    addMetric: (optionId: string, data: Partial<QuestionMetriksI>,) => void;
+    removeMetric: (optionId: string, metricId: string) => void;
+    updateMetric: (
+        optionId: string,
+        metricId: string,
+        data: Partial<QuestionMetriksI>,
+    ) => void;
 }
 
 export interface QuestionStore extends QuestionStoreActions, QuestionState {}
@@ -39,4 +47,10 @@ export interface QuestionStore extends QuestionStoreActions, QuestionState {}
 export interface PropertiesSettingsForm {
     textQuestion: string;
     isRequired: boolean;
+}
+
+export interface AddMetrikForm {
+    optionId: string;
+    text: string;
+    value: number;
 }

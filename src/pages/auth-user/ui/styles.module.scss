@@ -1,0 +1,203 @@
+.page {
+  min-height: 100vh;
+  padding: 23px 13px;
+  background:
+    linear-gradient(180deg, rgba(15, 19, 22, 0.96), rgba(11, 14, 17, 1)),
+    #0b0f12;
+  box-sizing: border-box;
+}
+
+.card {
+  width: 669px;
+  max-width: 695px;
+  margin: 30px auto;
+  padding: 28px;
+  border-radius: 22px;
+  background: #12161b;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+  box-sizing: border-box;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.title {
+  margin: 0;
+  color: #f3f7f4;
+  font-size: 29px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.description {
+  max-width: 537px;
+  margin: 0;
+  color: rgba(243, 247, 244, 0.62);
+  font-size: 13px;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 21px 17px;
+}
+
+.field,
+.fieldFull {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fieldFull {
+  grid-column: 1 / -1;
+}
+
+.label {
+  color: #f3f7f4;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.required {
+  color: #73ff3e;
+}
+
+.input {
+  height: 55px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  background: #11171c;
+  color: #f3f7f4;
+  font-size: 13px;
+  padding: 0 16px;
+  box-shadow: none;
+}
+
+.input::placeholder {
+  color: rgba(243, 247, 244, 0.45);
+}
+
+.input:focus-visible {
+  border-color: rgba(115, 255, 62, 0.45);
+  box-shadow: 0 0 0 3px rgba(115, 255, 62, 0.08);
+}
+
+.agreementBlock {
+  margin-top: 25px;
+}
+
+.agreement {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.checkbox {
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.agreementText {
+  color: rgba(243, 247, 244, 0.72);
+  font-size: 12px;
+}
+
+.link {
+  color: #dbe7df;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.submitButton {
+  width: 100%;
+  height: 61px;
+  margin-top: 24px;
+  border: none;
+  border-radius: 14px;
+  background: #73ff3e;
+  color: #08110a;
+  font-size: 16px;
+  font-weight: 700;
+  box-shadow: 0 0 22px rgba(115, 255, 62, 0.18);
+}
+
+.submitIcon {
+  width: 15px;
+  height: 15px;
+}
+
+.security {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 56px;
+  margin-top: 18px;
+  padding: 0 20px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.securityIcon {
+  width: 15px;
+  height: 15px;
+  color: #73ff3e;
+  flex-shrink: 0;
+}
+
+.securityText {
+  color: rgba(243, 247, 244, 0.58);
+  font-size: 11px;
+}
+
+@media (max-width: 768px) {
+  .page {
+    padding: 16px;
+  }
+
+  .card {
+    padding: 24px 18px;
+    border-radius: 18px;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+
+  .description {
+    font-size: 14px;
+  }
+
+  .form {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .fieldFull {
+    grid-column: auto;
+  }
+
+  .input {
+    height: 56px;
+    font-size: 14px;
+    padding: 0 16px;
+  }
+
+  .submitButton {
+    height: 60px;
+    font-size: 17px;
+  }
+
+  .security {
+    padding: 14px 18px;
+  }
+}
+
+.agreementField {
+  margin-top: 27px;
+}

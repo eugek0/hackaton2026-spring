@@ -4,3 +4,24 @@
     flex-direction: column;
     margin-top: 20px;
 }
+
+.answerContainer {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    .answerButton {
+        width: 100%;
+    }
+    .headerAnswers {
+        font-size: 18px;
+    }
+}
+.option {
+    padding: 10px;
+    border-radius: 8px;
+    background-color: var(--muted);
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}

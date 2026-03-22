@@ -1,6 +1,6 @@
-import type { FC } from "react";
+import { useEffect, type FC } from "react";
 import styles from "./styles.module.scss";
-import { Eye, Send, SlidersHorizontal } from "lucide-react";
+import { Save, Send, SlidersHorizontal } from "lucide-react";
 import {
     Button,
     Tabs,
@@ -10,14 +10,61 @@ import {
 } from "@/shared/shadcn";
 import PropertiesSettings from "./PropertiesSettings/PropertiesSettings";
 import MetriksSettings from "./MetriksSettings/MetriksSettings";
+import { useQuestionStore } from "../../model/store";
+import {
+    questionListSelector,
+    selectedQuestionSelector,
+    setQuestionListSelector,
+    setTestTitleSelector,
+    testTitleSelector,
+} from "../../model/selector";
+import { QUESTION_WITH_OPTIONS } from "../../model/contants";
+import { useSaveTestMutation } from "@/entities/test/model/queries";
+import { useParams } from "@tanstack/react-router";
+import { useGetTestMethodQuery } from "@/features/tests/get-prof-report/model/queries";
 
 const QuestionSettings: FC = () => {
+    const selectedQuestion = useQuestionStore(selectedQuestionSelector);
+    const questionList = useQuestionStore(questionListSelector);
+    const { mutateAsync, isPending } = useSaveTestMutation();
+    const testTitle = useQuestionStore(testTitleSelector);
+    const { testId } = useParams({
+        from: "/_protected/_sidebar/tests/create/$testId",
+    });
+    const { data } = useGetTestMethodQuery(testId);
+    const setTestTitle = useQuestionStore(setTestTitleSelector);
+    const setQuestionList = useQuestionStore(setQuestionListSelector);
+
+    const handleSaveTest = async () => {
+        await mutateAsync({
+            questions: questionList,
+            status: "draft",
+            title: testTitle ?? "",
+            test_id: testId,
+        });
+    };
+
+    useEffect(() => {
+        if (data) {
+            setQuestionList(data.questions);
+            setTestTitle(data.title);
+        } else {
+            setTestTitle("");
+            setQuestionList([]);
+        }
+    }, [data]);
+
     return (
         <div className={styles.container}>
             <div className={styles.header}>
                 <div className={styles.buttons}>
-                    <Button icon={<Eye />} variant="secondary">
-                        Предосмотр
+                    <Button
+                        onClick={handleSaveTest}
+                        loading={isPending}
+                        icon={<Save />}
+                        variant="secondary"
+                    >
+                        Сохранить
                     </Button>
                     <Button icon={<Send />}>Опубликовать</Button>
                 </div>
@@ -29,7 +76,10 @@ const QuestionSettings: FC = () => {
             <Tabs defaultValue="properties">
                 <TabsList variant="line">
                     <TabsTrigger value="properties">Свойства</TabsTrigger>
-                    <TabsTrigger value="metriks">Метрики</TabsTrigger>
+                    {selectedQuestion &&
+                        QUESTION_WITH_OPTIONS.includes(
+                            selectedQuestion?.type,
+                        ) && <TabsTrigger value="metriks">Метрики</TabsTrigger>}
                 </TabsList>
                 <TabsContent value="properties">
                     <PropertiesSettings />

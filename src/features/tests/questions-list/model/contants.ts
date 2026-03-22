@@ -9,7 +9,8 @@ import {
     TextAlignJustify,
     Type,
 } from "lucide-react";
-import type { QuestionListItem } from "./types";
+import type { MetrikList, QuestionListItem } from "./types";
+import type { QuestionType } from "@/shared/types/question.types";
 
 export const QUESTION_LIST: QuestionListItem[] = [
     {
@@ -38,23 +39,48 @@ export const QUESTION_LIST: QuestionListItem[] = [
         icon: CircleQuestionMark,
     },
     {
-        type: 'number',
-        name: 'Числовой ответ',
-        icon: Sigma
+        type: "number",
+        name: "Числовой ответ",
+        icon: Sigma,
     },
     {
-        type: 'slider',
-        name: 'Диапозон',
-        icon: LineDotRightHorizontal
+        type: "slider",
+        name: "Диапозон",
+        icon: LineDotRightHorizontal,
     },
     {
-        type: 'date',
-        name: 'Выбор даты / времени',
-        icon: CalendarFold
+        type: "date",
+        name: "Выбор даты / времени",
+        icon: CalendarFold,
     },
     {
-        type: 'ratingScale',
-        name: 'Шкала',
-        icon: SlidersHorizontal
+        type: "ratingScale",
+        name: "Шкала",
+        icon: SlidersHorizontal,
+    },
+];
+
+export const QUESTION_WITH_OPTIONS: QuestionType[] = [
+    "multipleChoice",
+    "singleChoice",
+    "ratingScale",
+];
+
+export const FORMUL_TYPE: MetrikList[] = [
+    {
+        type: "ai",
+        label: "ИИ",
+    },
+    {
+        type: "average",
+        label: "Среднее",
+    },
+    {
+        type: "correlation",
+        label: "Корреляция",
+    },
+    {
+        type: "sum",
+        label: "Сумма",
     },
 ];

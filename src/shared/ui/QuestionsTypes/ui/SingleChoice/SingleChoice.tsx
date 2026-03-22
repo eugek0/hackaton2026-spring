@@ -2,6 +2,7 @@ import { useState, type FC } from "react";
 import type { QuestionI } from "@/shared/types/question.types";
 import { Label, RadioGroup, RadioGroupItem } from "@/shared/shadcn";
 import styles from "./styles.module.scss";
+import EmptyOptions from "@/shared/ui/EmptyOptions/EmptyOptions";
 
 export interface SingleChoiceQuestionProps {
   question: QuestionI;
@@ -11,6 +12,10 @@ export const SingleChoiceQuestion: FC<SingleChoiceQuestionProps> = ({
   question,
 }) => {
   const [value, setValue] = useState("");
+  const options = question.options;
+    if (!options || options.length === 0) {
+        return <EmptyOptions />;
+    }
 
   return (
     <RadioGroup

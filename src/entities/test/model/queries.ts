@@ -31,8 +31,8 @@ export const useGetAllTestsQuery = () => {
         queryFn: () => getAllTests(),
         queryKey: ["allTests"],
         select: (data) => data.data,
-        gcTime: 5 * 60_000,
-        staleTime: 60_000,
+        gcTime: 0,
+        staleTime: 0,
         refetchOnWindowFocus: false,
         retry: false,
     });

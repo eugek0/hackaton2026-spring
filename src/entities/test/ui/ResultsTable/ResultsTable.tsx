@@ -1,6 +1,6 @@
 import type { FC } from "react";
 import { useGetTestResultsQuery } from "../../model/queries";
-import { useParams } from "@tanstack/react-router";
+import { Link, useParams } from "@tanstack/react-router";
 import {
   Button,
   Table,
@@ -17,7 +17,7 @@ import {
 } from "@tanstack/react-table";
 import { COLUMNS } from "./columns";
 import styles from "./styles.module.scss";
-import { RefreshCcw } from "lucide-react";
+import { ArrowLeft, RefreshCcw } from "lucide-react";
 
 export const ResultsTable: FC = () => {
   const { id } = useParams({ from: "/_protected/_sidebar/test/$id" });
@@ -36,7 +36,12 @@ export const ResultsTable: FC = () => {
 
   return (
     <div className={styles["container"]}>
-      <div>
+      <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+        <Link to="/tests">
+          <Button icon={<ArrowLeft />} loading={isPending} variant="secondary">
+            В список
+          </Button>
+        </Link>
         <Button onClick={onReload} icon={<RefreshCcw />} loading={isPending}>
           Обновить
         </Button>

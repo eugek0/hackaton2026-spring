@@ -5,6 +5,6 @@ export interface QuestionRendererProps {
 }
 
 export interface QuestionCardProps extends Pick<QuestionRendererProps, 'question'> {
-  onClick: (question: QuestionI) => void
+  onClick?: (question: QuestionI) => void
   isActive: boolean
 }

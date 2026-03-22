@@ -46,7 +46,7 @@ const AllTestList: FC = () => {
             <Dialog open={isTokenModalOpen} onOpenChange={setIsTokenModalOpen}>
                 <DialogContent>
                     <Button variant="link">
-                        <Link to={`/tests/${tokenData?.data?.token}`}>Ссылка на прохождение</Link>
+                        <Link to={`/auth-user/${tokenData?.data?.token}`}>Ссылка на прохождение</Link>
                     </Button>
                 </DialogContent>
             </Dialog>

@@ -31,10 +31,10 @@ export const COLUMNS: ColumnDef<TestResult>[] = [
           <Button icon={<Ellipsis />} size="sm" variant="ghost" />
         </DropdownMenuTrigger>
         <DropdownMenuContent>
-          <GetClientReport report_type="html" testId={props.row.original.ID} />
-          <GetClientReport report_type="docx" testId={props.row.original.ID} />
-          <GetProfReport report_type="html" testId={props.row.original.ID} />
-          <GetProfReport report_type="docx" testId={props.row.original.ID} />
+          <GetClientReport report_type="html" />
+          <GetClientReport report_type="docx" />
+          <GetProfReport report_type="html" />
+          <GetProfReport report_type="docx" />
         </DropdownMenuContent>
       </DropdownMenu>
     ),

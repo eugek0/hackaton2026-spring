@@ -5,6 +5,7 @@ import {
   getHtmlReportMethod,
   getTestMethod,
   getMetricsCalcs,
+  getJson,
 } from "./api";
 
 export const useGetProfHtmlReportMutation = () => {
@@ -16,6 +17,12 @@ export const useGetProfHtmlReportMutation = () => {
 export const useGetProfDocxReportMutation = () => {
   return useMutation({
     mutationFn: getDocxReportMethod,
+  });
+};
+
+export const useGetJsonMutation = () => {
+  return useMutation({
+    mutationFn: getJson,
   });
 };
 

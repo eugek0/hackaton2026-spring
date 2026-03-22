@@ -32,8 +32,9 @@ export const editUserInfoByUserMutation: MutationMethod<
 export const getUsersMethod: QueryMethod<void, GetUsersResponse> = () =>
   transport.get("/auth/get-all-users");
 
-export const createUserMethod: MutationMethod<CreateUserPayload, void> = () =>
-  transport.post("/auth/create-user");
+export const createUserMethod: MutationMethod<CreateUserPayload, void> = (
+  payload,
+) => transport.post("/auth/create-user", payload);
 
 export const getProfileById: QueryMethod<string, GetProfileMethodResponse> = (
   id,

@@ -49,6 +49,7 @@ export const CreateUser: FC = () => {
   };
 
   const onSubmit: SubmitHandler<CreateUserFields> = async (values) => {
+    console.log(values)
     await mutateAsync(values);
     onModalClose();
   };

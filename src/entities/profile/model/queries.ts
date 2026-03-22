@@ -32,8 +32,13 @@ export const useGetUsersQuery = () => {
 };
 
 export const useCreateUserMutation = () => {
+  const query = useQueryClient();
+
   return useMutation({
     mutationFn: createUserMethod,
+    onSuccess: () => {
+      query.invalidateQueries({ queryKey: ["users"] });
+    },
   });
 };
 

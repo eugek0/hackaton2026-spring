@@ -1,6 +1,6 @@
 import type { FC } from "react";
 import { Link, Outlet } from "@tanstack/react-router";
-import { Dna, ListCheck, List, Settings } from "lucide-react";
+import { Dna, ListCheck, List } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,

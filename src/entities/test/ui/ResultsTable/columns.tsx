@@ -25,7 +25,7 @@ export const COLUMNS: ColumnDef<TestResult>[] = [
   {
     accessorKey: "actions",
     header: "",
-    cell: (props) => (
+    cell: () => (
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button icon={<Ellipsis />} size="sm" variant="ghost" />

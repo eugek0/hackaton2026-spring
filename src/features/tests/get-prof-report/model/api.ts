@@ -2,7 +2,6 @@ import { transport } from "@/shared/transport";
 import type { MutationMethod, QueryMethod } from "@/shared/types";
 import type {
   GetReportPayload,
-  GetTestResponse,
   GetReportResponseBase64,
   GetReportResponseHtml,
 } from "./types";

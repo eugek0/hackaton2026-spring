@@ -31,10 +31,7 @@ const SelectedQuestionList = () => {
                 </FieldLabel>
                 <Input
                     value={testTitle ?? ""}
-                    onChange={(e) => {
-                        console.log(e.target.value)
-                         setTestTitle(e.target.value)
-                    }}
+                    onChange={(e) => setTestTitle(e.target.value)}
                     placeholder="Введите название"
                 />
             </Field>

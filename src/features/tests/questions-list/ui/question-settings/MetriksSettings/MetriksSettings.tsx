@@ -28,6 +28,7 @@ import {
     selectedQuestionSelector,
     updateMetricSelector,
 } from "../../../model/selector";
+import { FORMUL_TYPE } from "../../../model/contants";
 
 const MetriksSettings: FC = () => {
     const [isAddModalOpen, setIsAddModalOpen] = useState<boolean>();
@@ -56,10 +57,7 @@ const MetriksSettings: FC = () => {
         <div className={styles.container}>
             <Dialog open={isAddModalOpen} onOpenChange={handleCloseModalOpen}>
                 <DialogTrigger>
-                    <Button
-                        className={styles.addMetriksButton}
-                        icon={<Plus />}
-                    >
+                    <Button className={styles.addMetriksButton} icon={<Plus />}>
                         Добавить метрику
                     </Button>
                 </DialogTrigger>
@@ -102,6 +100,35 @@ const MetriksSettings: FC = () => {
                                                         </SelectItem>
                                                     ),
                                                 )}
+                                            </SelectGroup>
+                                        </SelectContent>
+                                    </Select>
+                                )}
+                            />
+                        </Field>
+                        <Field className={styles.field}>
+                            <FieldLabel>Тип формулы для расчета</FieldLabel>
+                            <Controller
+                                control={control}
+                                name="type"
+                                render={({ field }) => (
+                                    <Select
+                                        onValueChange={field.onChange}
+                                        value={field.value}
+                                    >
+                                        <SelectTrigger>
+                                            <SelectValue placeholder="Выберите тип" />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            <SelectGroup>
+                                                {FORMUL_TYPE.map((type) => (
+                                                    <SelectItem
+                                                        key={type.type}
+                                                        value={type.type}
+                                                    >
+                                                        {type.label}
+                                                    </SelectItem>
+                                                ))}
                                             </SelectGroup>
                                         </SelectContent>
                                     </Select>

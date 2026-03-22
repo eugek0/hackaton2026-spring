@@ -18,4 +18,9 @@ export interface SaveTestMethodPayload {
   title: string
   status: StatusTest
   questions: QuestionI[]
+  test_id: string 
+}
+
+export interface SaveTestMethodResponse {
+  test_id: string
 }

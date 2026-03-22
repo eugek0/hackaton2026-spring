@@ -1,3 +1,5 @@
+import type { MetrikType } from "@/features/tests/questions-list/model/types";
+
 export interface QuestionI {
   order?: number;
   text: string;
@@ -29,4 +31,5 @@ export interface QuestionMetriksI {
   id: string;
   text: string;
   value: number;
+  type: MetrikType
 }

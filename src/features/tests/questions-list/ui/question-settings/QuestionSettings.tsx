@@ -1,4 +1,4 @@
-import type { FC } from "react";
+import { useEffect, type FC } from "react";
 import styles from "./styles.module.scss";
 import { Save, Send, SlidersHorizontal } from "lucide-react";
 import {
@@ -14,20 +14,45 @@ import { useQuestionStore } from "../../model/store";
 import {
     questionListSelector,
     selectedQuestionSelector,
+    setQuestionListSelector,
+    setTestTitleSelector,
     testTitleSelector,
 } from "../../model/selector";
 import { QUESTION_WITH_OPTIONS } from "../../model/contants";
 import { useSaveTestMutation } from "@/entities/test/model/queries";
+import { useParams } from "@tanstack/react-router";
+import { useGetTestMethodQuery } from "@/features/tests/get-prof-report/model/queries";
 
 const QuestionSettings: FC = () => {
     const selectedQuestion = useQuestionStore(selectedQuestionSelector);
     const questionList = useQuestionStore(questionListSelector);
     const { mutateAsync, isPending } = useSaveTestMutation();
     const testTitle = useQuestionStore(testTitleSelector);
+    const { testId } = useParams({
+        from: "/_protected/_sidebar/tests/create/$testId",
+    });
+    const { data } = useGetTestMethodQuery(testId);
+    const setTestTitle = useQuestionStore(setTestTitleSelector);
+    const setQuestionList = useQuestionStore(setQuestionListSelector);
 
-    const handleSaveTest = () => {
-        mutateAsync({ questions: questionList, status: "draft", title: testTitle ?? "" });
+    const handleSaveTest = async () => {
+        await mutateAsync({
+            questions: questionList,
+            status: "draft",
+            title: testTitle ?? "",
+            test_id: testId,
+        });
     };
+
+    useEffect(() => {
+        if (data) {
+            setQuestionList(data.questions);
+            setTestTitle(data.title);
+        } else {
+            setTestTitle("");
+            setQuestionList([]);
+        }
+    }, [data]);
 
     return (
         <div className={styles.container}>

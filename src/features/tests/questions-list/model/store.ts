@@ -14,6 +14,10 @@ const initialState: QuestionState = {
 
 const questionStore: StateCreator<QuestionStore> = (set) => ({
     ...initialState,
+    setQuestionList: (questions: QuestionI[]) =>
+        set(() => ({
+            questionList: questions,
+        })),
     addQuestion: (question) =>
         set((state) => ({
             questionList: [...state.questionList, question],
@@ -126,6 +130,7 @@ const questionStore: StateCreator<QuestionStore> = (set) => ({
                 id: crypto.randomUUID(),
                 text: data.text ?? "",
                 value: data.value ?? 0,
+                type: data.type ?? "sum",
             };
 
             const updatedOptions = (state.selectedQuestion.options ?? []).map(

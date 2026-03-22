@@ -43,6 +43,7 @@ export interface QuestionStoreActions {
     ) => void;
     deleteQuestion: (id: string) => void
     setTestTitle: (title: string) => void
+    setQuestionList: (questions: QuestionI[]) => void
 }
 
 export interface QuestionStore extends QuestionStoreActions, QuestionState {}
@@ -52,8 +53,16 @@ export interface PropertiesSettingsForm {
     isRequired: boolean;
 }
 
+export type MetrikType = 'average' | 'ai' | 'correlation' | 'sum'
+
 export interface AddMetrikForm {
     optionId: string;
     text: string;
     value: number;
+    type: MetrikType
+}
+
+export interface MetrikList {
+    type: MetrikType
+    label: string
 }

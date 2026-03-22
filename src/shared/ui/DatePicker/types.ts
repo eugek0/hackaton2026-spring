@@ -1,4 +1,7 @@
+import type { QuestionI } from "@/shared/types/question.types";
+
 export interface DatePickerProps {
   value?: Date;
-  onChange?: (value?: Date) => void;
+  question?: QuestionI
+  onChange?: (value?: Date) => void | (e: any, question: QuestionI) => void;
 }

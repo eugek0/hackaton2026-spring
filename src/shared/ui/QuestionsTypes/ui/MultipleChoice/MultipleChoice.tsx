@@ -1,15 +1,12 @@
 import type { FC } from "react";
-import type { QuestionI } from "@/shared/types/question.types";
 import { Checkbox, Label } from "@/shared/shadcn";
 import styles from "./styles.module.scss";
 import EmptyOptions from "@/shared/ui/EmptyOptions/EmptyOptions";
+import type { QuestionRendererProps } from "../../model/types";
 
-export interface MultipleChoiceQuestionProps {
-    question: QuestionI;
-}
-
-export const MultipleChoiceQuestion: FC<MultipleChoiceQuestionProps> = ({
+export const MultipleChoiceQuestion: FC<QuestionRendererProps> = ({
     question,
+    onChange,
 }) => {
     const options = question.options;
     if (!options || options.length === 0) {
@@ -22,7 +19,16 @@ export const MultipleChoiceQuestion: FC<MultipleChoiceQuestionProps> = ({
 
                 return (
                     <div key={option.text} className={styles.option}>
-                        <Checkbox id={id} className={styles.checkbox} />
+                        <Checkbox
+                            onCheckedChange={(checked) =>
+                                onChange?.(
+                                    { target: { value: [{ checked, id }] } },
+                                    question,
+                                )
+                            }
+                            id={id}
+                            className={styles.checkbox}
+                        />
                         <Label htmlFor={id} className={styles.optionLabel}>
                             {option.text}
                         </Label>

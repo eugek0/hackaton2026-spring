@@ -7,7 +7,7 @@ import { STATUS_LOCALE } from "../model/contants";
 import { Button, Dialog, DialogContent } from "@/shared/shadcn";
 import { Forward } from "lucide-react";
 import { useState, type FC } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 
 const AllTestList: FC = () => {
     const [isTokenModalOpen, setIsTokenModalOpen] = useState<boolean>(false);
@@ -15,13 +15,20 @@ const AllTestList: FC = () => {
     const { mutateAsync, isPending, data: tokenData } = useGetTokenMutation();
     const handleGetToken = async (testId: string) => {
         await mutateAsync(testId);
-        setIsTokenModalOpen(true)
+        setIsTokenModalOpen(true);
     };
+    const navigate = useNavigate();
 
     return (
         <div>
             {data?.map((test) => (
-                <div className={styles.testContainer} key={test.test_id}>
+                <div
+                    onClick={() =>
+                        navigate({ to: `/tests/create/${test.test_id}` })
+                    }
+                    className={styles.testContainer}
+                    key={test.test_id}
+                >
                     <p>{test.title}</p>
                     <div className={styles.actions}>
                         <div
@@ -34,7 +41,10 @@ const AllTestList: FC = () => {
                             {STATUS_LOCALE[test.status]}
                         </div>
                         <Button
-                            onClick={() => handleGetToken(test.test_id)}
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                handleGetToken(test.test_id);
+                            }}
                             variant="ghost"
                             loading={isPending}
                         >
@@ -46,7 +56,9 @@ const AllTestList: FC = () => {
             <Dialog open={isTokenModalOpen} onOpenChange={setIsTokenModalOpen}>
                 <DialogContent>
                     <Button variant="link">
-                        <Link to={`/auth-user/${tokenData?.data?.token}`}>Ссылка на прохождение</Link>
+                        <Link to={`/auth-user/${tokenData?.data?.token}`}>
+                            Ссылка на прохождение
+                        </Link>
                     </Button>
                 </DialogContent>
             </Dialog>

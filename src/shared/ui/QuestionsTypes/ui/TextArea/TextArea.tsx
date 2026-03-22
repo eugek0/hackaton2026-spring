@@ -2,16 +2,14 @@ import type { FC } from "react";
 import type { QuestionI } from "@/shared/types/question.types";
 import { Textarea } from "@/shared/shadcn/components/ui/textarea";
 import styles from "./styles.module.scss";
+import type { QuestionRendererProps } from "../../model/types";
 
-export interface TextAreaQuestionProps {
-  question: QuestionI;
-}
-
-export const TextAreaQuestion: FC<TextAreaQuestionProps> = ({ question }) => {
+export const TextAreaQuestion: FC<QuestionRendererProps> = ({ question, onChange }) => {
   return (
     <Textarea
       className={styles.textarea}
       placeholder={question.anwer ?? "Введите ответ"}
+      onChange={(e) => onChange?.(e, question)}
     />
   );
 };

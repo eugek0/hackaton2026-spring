@@ -19,7 +19,10 @@ import {
     testTitleSelector,
 } from "../../model/selector";
 import { QUESTION_WITH_OPTIONS } from "../../model/contants";
-import { useSaveTestMutation } from "@/entities/test/model/queries";
+import {
+    useGetTokenMutation,
+    useSaveTestMutation,
+} from "@/entities/test/model/queries";
 import { useParams } from "@tanstack/react-router";
 import { useGetTestMethodQuery } from "@/features/tests/get-prof-report/model/queries";
 
@@ -34,6 +37,8 @@ const QuestionSettings: FC = () => {
     const { data } = useGetTestMethodQuery(testId);
     const setTestTitle = useQuestionStore(setTestTitleSelector);
     const setQuestionList = useQuestionStore(setQuestionListSelector);
+    const { mutateAsync: publishMutate, isPending: isPublishPending } =
+        useGetTokenMutation();
 
     const handleSaveTest = async () => {
         await mutateAsync({
@@ -54,6 +59,16 @@ const QuestionSettings: FC = () => {
         }
     }, [data]);
 
+    const handlePublish = async () => {
+        await mutateAsync({
+            questions: questionList,
+            status: "published",
+            title: testTitle ?? "",
+            test_id: testId,
+        });
+        await publishMutate(testId);
+    };
+
     return (
         <div className={styles.container}>
             <div className={styles.header}>
@@ -66,7 +81,13 @@ const QuestionSettings: FC = () => {
                     >
                         Сохранить
                     </Button>
-                    <Button icon={<Send />}>Опубликовать</Button>
+                    <Button
+                        icon={<Send />}
+                        onClick={handlePublish}
+                        loading={isPublishPending}
+                    >
+                        Опубликовать
+                    </Button>
                 </div>
                 <h1 className={styles.title}>
                     <SlidersHorizontal />

@@ -38,3 +38,13 @@ export interface GetTokenPayload {
 export interface GetTokenResponse {
     token: string;
 }
+
+export interface SavePermissionPayload {
+    test_id: string;
+    answers: QuestionAnswer[];
+}
+
+export interface QuestionAnswer {
+    question_id: string;
+    answer: string;
+}

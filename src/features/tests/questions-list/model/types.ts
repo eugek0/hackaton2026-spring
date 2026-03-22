@@ -1,3 +1,4 @@
+import type { QuestionAnswer } from "@/entities/test/model/types";
 import type {
     QuestionI,
     QuestionMetriksI,
@@ -25,6 +26,7 @@ export interface QuestionState {
     questionList: QuestionI[];
     selectedQuestion: QuestionI | null;
     testTitle: string | null
+    answers: QuestionAnswer[]
 }
 
 export interface QuestionStoreActions {
@@ -44,6 +46,7 @@ export interface QuestionStoreActions {
     deleteQuestion: (id: string) => void
     setTestTitle: (title: string) => void
     setQuestionList: (questions: QuestionI[]) => void
+    addAnswer: (answer: QuestionAnswer) => void
 }
 
 export interface QuestionStore extends QuestionStoreActions, QuestionState {}

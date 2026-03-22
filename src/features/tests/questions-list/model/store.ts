@@ -10,6 +10,7 @@ const initialState: QuestionState = {
     questionList: [],
     selectedQuestion: null,
     testTitle: null,
+    answers: [],
 };
 
 const questionStore: StateCreator<QuestionStore> = (set) => ({
@@ -212,6 +213,22 @@ const questionStore: StateCreator<QuestionStore> = (set) => ({
             };
         }),
     setTestTitle: (title) => set({ testTitle: title }),
+    addAnswer: (answer) =>
+        set((state) => {
+            const exists = state.answers.find((a) => a.question_id === answer.question_id);
+
+            if (exists) {
+                return {
+                    answers: state.answers.map((a) =>
+                        a.question_id === answer.question_id ? answer : a,
+                    ),
+                };
+            }
+
+            return {
+                answers: [...state.answers, answer],
+            };
+        }),
 });
 
 export const useQuestionStore = create<QuestionStore>()(questionStore);

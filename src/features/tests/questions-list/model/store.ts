@@ -17,6 +17,21 @@ const questionStore: StateCreator<QuestionStore> = (set) => ({
         set((state) => ({
             questionList: [...state.questionList, question],
         })),
+    deleteQuestion: (id) =>
+        set((state) => {
+            const updatedList = state.questionList.filter((q) => q.id !== id);
+
+            // Если выбранный вопрос — тот, который удаляем, сбрасываем selectedQuestion
+            const updatedSelected =
+                state.selectedQuestion?.id === id
+                    ? null
+                    : state.selectedQuestion;
+
+            return {
+                questionList: updatedList,
+                selectedQuestion: updatedSelected,
+            };
+        }),
     selectQuestion: (question) => set(() => ({ selectedQuestion: question })),
     updateSelectedQuestion: (data) =>
         set((state) => {

@@ -1,5 +1,6 @@
 import { QuestionCard } from "@/shared/ui/QuestionsTypes/ui/QuestionCard/QuestionCard";
 import {
+    deleteQuestionSelector,
     questionListSelector,
     selectedQuestionSelector,
     selectQuestionSelector,
@@ -7,6 +8,8 @@ import {
 import { useQuestionStore } from "../../model/store";
 import styles from "./styles.module.scss";
 import type { QuestionI } from "@/shared/types/question.types";
+import { Button } from "@/shared/shadcn";
+import { Trash } from "lucide-react";
 
 const SelectedQuestionList = () => {
     const questionList = useQuestionStore(questionListSelector);
@@ -14,16 +17,21 @@ const SelectedQuestionList = () => {
     const handleClickQuestion = (question: QuestionI) => {
         selectQuestion(question);
     };
+    const deleteQuestion = useQuestionStore(deleteQuestionSelector)
     const selectedQuestion = useQuestionStore(selectedQuestionSelector);
     return (
         <div className={styles.container}>
             {questionList.map((question, index) => (
-                <QuestionCard
-                    key={question.id}
-                    question={{ ...question, order: index + 1 }}
-                    onClick={handleClickQuestion}
-                    isActive={question.id === selectedQuestion?.id}
-                />
+                <div key={question.id} className={styles.content}>
+                    <QuestionCard
+                        question={{ ...question, order: index + 1 }}
+                        onClick={handleClickQuestion}
+                        isActive={question.id === selectedQuestion?.id}
+                    />
+                    <Button onClick={() => deleteQuestion(question.id)} className={styles.deleteButton} variant="ghost">
+                        <Trash className={styles.icon} />
+                    </Button>
+                </div>
             ))}
         </div>
     );

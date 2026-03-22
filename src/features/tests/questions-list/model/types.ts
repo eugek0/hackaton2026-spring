@@ -40,6 +40,7 @@ export interface QuestionStoreActions {
         metricId: string,
         data: Partial<QuestionMetriksI>,
     ) => void;
+    deleteQuestion: (id: string) => void
 }
 
 export interface QuestionStore extends QuestionStoreActions, QuestionState {}

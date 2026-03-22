@@ -63,7 +63,6 @@ export const QUESTION_LIST: QuestionListItem[] = [
 export const QUESTION_WITH_OPTIONS: QuestionType[] = [
     "multipleChoice",
     "singleChoice",
-    "ratingScale",
 ];
 
 export const FORMUL_TYPE: MetrikList[] = [

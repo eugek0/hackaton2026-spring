@@ -1,75 +1,248 @@
-# React + TypeScript + Vite
+# ПрофДНК Client
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Фронтенд веб-приложения для платформы «ПрофДНК». Проект закрывает кабинет пользователя и администратора: авторизацию, подтверждение входа по email, редактирование профиля, публичную визитку специалиста, управление списком пользователей и встроенный AI-чат.
 
-Currently, two official plugins are available:
+## Что уже реализовано
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- регистрация и вход в систему;
+- подтверждение регистрации и входа через 6-значный код из письма;
+- восстановление пароля по ссылке из email;
+- защищённые и публичные маршруты;
+- личный кабинет с аватаром, контактами и блоком «О себе»;
+- редактирование описания в Markdown и публичный рендер этого текста;
+- QR-код на публичную визитку специалиста;
+- административный список пользователей с формами создания, редактирования и блокировки;
+- AI-ассистент с потоковой выдачей ответа.
 
-## React Compiler
+## Текущее состояние
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+Проект уже можно развивать как рабочий клиент, но несколько разделов пока остаются черновыми:
 
-Note: This will impact Vite dev & build performances.
+- главная защищённая страница пока возвращает простую заглушку;
+- пункт «Мои опросники» в боковом меню ещё не привязан к отдельному экрану;
+- в левом меню есть кнопка «Профиль», но фактический переход в профиль сейчас доступен через меню аккаунта внизу сайдбара.
 
-## Expanding the ESLint configuration
+Если при первом знакомстве с приложением вы видите эти места, это ожидаемое поведение для текущей версии репозитория.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Стек
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- React 19
+- TypeScript
+- Vite 8
+- TanStack Router
+- TanStack Query
+- Zustand
+- React Hook Form + Zod
+- Axios
+- shadcn/ui
+- Tailwind CSS 4
+- SCSS Modules
+- `@uiw/react-md-editor`
+- `react-qr-code`
+- `sonner`
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Архитектура проекта
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Проект организован в духе FSD:
+
+- `src/app` — точка входа, провайдеры, layout'ы, роуты, глобальные стили;
+- `src/pages` — страницы верхнего уровня;
+- `src/widgets` — крупные сборки из нескольких фич и сущностей;
+- `src/features` — пользовательские сценарии и действия;
+- `src/entities` — доменные сущности и их UI/модель;
+- `src/shared` — инфраструктура, базовые UI-компоненты, transport, utils, типы и константы.
+
+В роутинге используется файловая схема TanStack Router. Файл `src/shared/router/routeTree.gen.ts` генерируется автоматически плагином Vite, вручную его редактировать не нужно.
+
+## Основные пользовательские сценарии
+
+### Авторизация и доступ
+
+- все запросы отправляются с `withCredentials`, поэтому клиент рассчитан на cookie-based авторизацию;
+- при `401` клиент пытается обновить сессию через `GET /auth/refresh`;
+- если refresh не проходит, профиль сбрасывается и пользователь отправляется на `/auth/login`.
+
+### Профиль специалиста
+
+В личном кабинете пользователь может:
+
+- загрузить аватар;
+- просматривать свои контактные данные;
+- редактировать описание «О себе и о подходе»;
+- видеть QR-код на публичную визитку.
+
+Поле `about` хранится как Markdown и используется сразу в двух местах:
+
+- в редакторе профиля;
+- на публичной странице `/visit-card/:id`.
+
+### Административная часть
+
+Для пользователей с ролью `ADMIN` доступен экран `/users`, где предусмотрены следующие действия:
+
+- просмотреть список специалистов;
+- создать нового пользователя;
+- отредактировать данные пользователя;
+- заблокировать пользователя;
+- отслеживать срок действия аккаунта.
+
+### AI-ассистент
+
+AI-чат открывается из плавающей кнопки и работает в отдельном диалоге:
+
+- создаёт сессию через backend;
+- получает ответ потоково;
+- дописывает токены в последнее сообщение AI по мере поступления;
+- хранит локальное состояние сообщений в Zustand.
+
+## Карта маршрутов
+
+Файловые группы `_protected` и `_non-protected` используются только внутри роутинга. Снаружи приложение работает с обычными URL:
+
+- `/` — защищённая стартовая страница;
+- `/profile` — профиль текущего пользователя;
+- `/users` — список пользователей для администратора;
+- `/visit-card/:id` — публичная визитка;
+- `/auth/login` — вход;
+- `/auth/register` — регистрация;
+- `/auth/verify-email/:activation?mode=register|login` — подтверждение по email;
+- `/auth/request-password-change` — запрос на смену пароля;
+- `/auth/change-password/:activation` — установка нового пароля по токену.
+
+## Интеграция с backend
+
+Клиент ожидает backend с API для следующих групп запросов:
+
+- авторизация и профиль: `login`, `register`, `verify-email`, `verify-login`, `logout`, `profile`, `refresh`, `change-password`;
+- работа с пользователями: `create-user`, `get-all-users`, `one-user`, `edit-by-admin`, `edit-by-user`, `ban-user`, `user/avatar`;
+- AI-ассистент: создание сессии и поток ответов.
+
+Клиентская часть жёстко опирается на корректную работу cookies, CORS и `VITE_SERVER_BASE_URL`.
+
+## Переменные окружения
+
+Пример лежит в файле `.env.example.txt`.
+
+Обязательная переменная:
+
+```env
+VITE_SERVER_BASE_URL="http://localhost:5000/api/"
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Важно:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- значение должно указывать на backend API, а не просто на домен;
+- в transport base URL берётся именно из `VITE_SERVER_BASE_URL`;
+- в `vite.config.ts` также есть proxy для `/api`, поэтому в локальной разработке стоит заранее договориться, будет ли использоваться прямой URL из `.env` или проксирование через Vite.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Сейчас proxy в Vite настроен на конкретный адрес внутри локальной сети. Перед командной разработкой его, скорее всего, придётся привести к вашим условиям.
+
+## Локальный запуск
+
+### Требования
+
+- Node.js 20+
+- npm
+
+### Установка и запуск
+
+1. Установить зависимости:
+
+   ```bash
+   npm ci
+   ```
+
+2. Создать локальный env-файл на основе примера:
+
+   ```bash
+   cp .env.example.txt .env
+   ```
+
+3. Указать актуальный `VITE_SERVER_BASE_URL`.
+
+4. Запустить dev-сервер:
+
+   ```bash
+   npm run dev
+   ```
+
+По умолчанию Vite поднимает приложение на `http://localhost:3000`.
+
+## Скрипты
+
+```bash
+npm run dev      # локальная разработка
+npm run build    # production-сборка
+npm run preview  # локальный просмотр собранного dist
+npm run lint     # проверка ESLint
 ```
+
+Отдельных unit- или e2e-тестов в репозитории сейчас нет.
+
+## Docker и деплой
+
+В репозитории уже есть multi-stage `Dockerfile`:
+
+1. сборка приложения на `node:20-alpine`;
+2. раздача статических файлов через Nginx.
+
+Во время сборки можно передать `VITE_SERVER_BASE_URL` через `--build-arg`.
+
+Пример:
+
+```bash
+docker build \
+  --build-arg VITE_SERVER_BASE_URL=http://localhost:5000/api/ \
+  -t profdna-client .
+```
+
+Запуск контейнера:
+
+```bash
+docker run --rm -p 3000:80 profdna-client
+```
+
+Файл `compose.yml` ориентирован не на локальную сборку, а на запуск готового образа из registry. Для него понадобятся:
+
+- `REGISTRY_URL`;
+- `REGISTRY_REPO`;
+- файл `.production.env`.
+
+## Как устроен `src`
+
+```text
+src/
+  app/        # entrypoint, providers, routes, layouts, global styles
+  entities/   # профиль пользователя, таблица пользователей, визитка
+  features/   # auth, AI-chat, редактирование профиля, админские действия
+  pages/      # страницы приложения
+  shared/     # transport, env, ui, shadcn, utils, types
+  widgets/    # составные блоки страниц
+```
+
+Если нужен быстрый ориентир по важным файлам:
+
+- `src/app/main.tsx` — вход в приложение;
+- `src/app/providers/RootProvider/RootProvider.tsx` — Query, Router, Theme;
+- `src/shared/transport/transport.ts` — общий HTTP-клиент;
+- `src/shared/environment/environment.ts` — валидация env через Zod;
+- `src/app/layouts/GuardLayout/GuardLayout.tsx` — логика доступа к protected/non-protected зонам;
+- `src/entities/profile/model/*` — профиль, список пользователей и связанные запросы;
+- `src/features/ai-assistant/chat/*` — локальная модель и UI чата.
+
+## Полезные замечания для разработки
+
+- UI-компоненты shadcn лежат в `src/shared/shadcn`;
+- стили проекта смешивают Tailwind utility-классы и CSS Modules на SCSS;
+- для форм используется единая связка `react-hook-form` + `zodResolver`;
+- серверное состояние держится в React Query, локальное UI-состояние — в Zustand;
+- публичная визитка рендерит Markdown, поэтому при изменениях редактора стоит проверять и экран профиля, и экран визитки;
+- при работе с авторизацией нужно учитывать refresh-механику и обязательную отправку cookies.
+
+## Что имеет смысл сделать дальше
+
+- довести до рабочего состояния домашнюю страницу и раздел опросников;
+- привести sidebar-навигацию к единому поведению;
+- добавить тесты хотя бы на ключевые auth-сценарии и guard-логику;
+- вынести локальные сетевые адреса из `vite.config.ts`;
+- описать контракт AI-streaming более формально, если чат будет развиваться дальше.

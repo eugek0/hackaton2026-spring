@@ -3,50 +3,52 @@ import { Button } from "@/shared/shadcn";
 import { useCompleteTestMutation } from "@/features/auth-user/model/queries";
 import styles from "./styles.module.scss";
 import TestAttempt from "@/features/tests/test-attempt/ui/test-attempt";
-import { useSavePermission } from "@/entities/test/model/queries";
-import { useQuestionStore } from "@/features/tests/questions-list/model/store";
-import { answersSelector } from "@/features/tests/questions-list/model/selector";
+import { useNavigate } from "@tanstack/react-router";
 
 export interface AttemptPageProps {
-    attemptId: string;
+  attemptId: string;
 }
 
 export const AttemptPage: FC<AttemptPageProps> = ({ attemptId }) => {
-    const { mutateAsync: completeTest, isPending } = useCompleteTestMutation();
-    const { mutateAsync: saveAnswers } = useSavePermission();
-    const answers = useQuestionStore(answersSelector);
+  const { mutateAsync: completeTest, isPending } = useCompleteTestMutation();
+  const navigate = useNavigate();
 
-    const handleCompleteTest = async () => {
-        const testId = localStorage.getItem("testId");
-        await saveAnswers({ answers, test_id: testId ?? ''});
-        const response = await completeTest({
-            attempt_id: attemptId,
-        });
+  const handleCompleteTest = async () => {
+    const authUserToken = localStorage.getItem("authUserToken");
 
-        const message = response.data?.message;
+    const response = await completeTest({
+      attempt_id: attemptId,
+    });
 
-        if (!message) {
-            return;
-        }
+    const message = response.data?.message;
 
-        console.log(message);
-    };
+    if (!message || !authUserToken) {
+      return;
+    }
 
-    return (
-        <div className={styles.page}>
-            <div className={styles.card}>
-                <h1 className={styles.title}>Страница попытки</h1>
-                <TestAttempt />
+    localStorage.removeItem("testId");
 
-                <Button
-                    className={styles.button}
-                    type="button"
-                    loading={isPending}
-                    onClick={handleCompleteTest}
-                >
-                    Завершить тест
-                </Button>
-            </div>
-        </div>
-    );
+    navigate({
+      to: "/auth-user/$token",
+      params: { token: authUserToken },
+    });
+  };
+
+  return (
+    <div className={styles.page}>
+      <div className={styles.card}>
+        <h1 className={styles.title}>Страница попытки</h1>
+        <TestAttempt />
+
+        <Button
+          className={styles.button}
+          type="button"
+          loading={isPending}
+          onClick={handleCompleteTest}
+        >
+          Завершить тест
+        </Button>
+      </div>
+    </div>
+  );
 };

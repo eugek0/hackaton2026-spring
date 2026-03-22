@@ -10,26 +10,26 @@ import { SingleChoiceQuestion } from "../SingleChoice/SingleChoice";
 import { YesnoQuestion } from "../Yesno/Yesno";
 import { RatingScaleQuestion } from "../RatingScale/RatingScale";
 
-export const QuestionAnswer: FC<QuestionRendererProps> = ({ question }) => {
+export const QuestionAnswer: FC<QuestionRendererProps> = ({ question, onChange }) => {
   switch (question.type) {
     case "text":
-      return <TextQuestion question={question} />;
+      return <TextQuestion question={question} onChange={onChange} />;
     case "textArea":
-      return <TextAreaQuestion question={question} />;
+      return <TextAreaQuestion question={question} onChange={onChange} />;
     case "date":
-      return <DateQuestion question={question} />;
+      return <DateQuestion question={question} onChange={onChange} />;
     case "multipleChoice":
-      return <MultipleChoiceQuestion question={question} />;
+      return <MultipleChoiceQuestion question={question} onChange={onChange} />;
     case "number":
-      return <NumberQuestion question={question} />;
+      return <NumberQuestion question={question} onChange={onChange} />;
     case "slider":
-      return <SliderQuestion question={question} />;
+      return <SliderQuestion question={question} onChange={onChange} />;
     case "singleChoice":
-      return <SingleChoiceQuestion question={question} />;
+      return <SingleChoiceQuestion question={question} onChange={onChange} />;
     case "yesno":
-      return <YesnoQuestion question={question} />;
+      return <YesnoQuestion question={question} onChange={onChange} />;
     case "ratingScale":
-      return <RatingScaleQuestion question={question} />;
+      return <RatingScaleQuestion question={question} onChange={onChange} />;
 
     default:
       return <div>Тип вопроса пока не реализован</div>;

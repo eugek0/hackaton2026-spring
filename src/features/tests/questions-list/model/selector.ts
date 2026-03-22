@@ -27,4 +27,8 @@ export const testTitleSelector = (state: QuestionStore) =>
 export const setTestTitleSelector = (state: QuestionStore) =>
     state.setTestTitle;
 export const setQuestionListSelector = (state: QuestionStore) =>
-    state.setQuestionList; 
+    state.setQuestionList;
+export const addAnswerSelector = (state: QuestionStore) =>
+    state.addAnswer; 
+export const answersSelector = (state: QuestionStore) =>
+    state.answers; 

@@ -1,16 +1,15 @@
 import type { FC } from "react";
-import type { QuestionI } from "@/shared/types/question.types";
 import { DatePicker } from "@/shared/ui/DatePicker/DatePicker";
 import styles from "./styles.module.scss";
+import type { QuestionRendererProps } from "../../model/types";
 
-export interface DateQuestionProps {
-  question: QuestionI;
-}
-
-export const DateQuestion: FC<DateQuestionProps> = () => {
-  return (
-    <div className={styles.container}>
-      <DatePicker />
-    </div>
-  );
+export const DateQuestion: FC<QuestionRendererProps> = ({
+    onChange,
+    question,
+}) => {
+    return (
+        <div className={styles.container}>
+            <DatePicker onChange={onChange as any} question={question}/>
+        </div>
+    );
 };

@@ -3,9 +3,10 @@ import {
     getAllTests,
     getTestResultsMethod,
     getTokenMethod,
+    savePermission,
     saveTestMethod,
 } from "./api";
-import type { SaveTestMethodPayload } from "./types";
+import type { SavePermissionPayload, SaveTestMethodPayload } from "./types";
 
 export const useGetTestResultsQuery = (id: string) => {
     return useQuery({
@@ -42,3 +43,9 @@ export const useGetTokenMutation = () => {
         mutationFn: (testId: string) => getTokenMethod({ test_id: testId }),
     });
 };
+
+export const useSavePermission = () => {
+    return useMutation({
+        mutationFn: (data: SavePermissionPayload) => savePermission(data)
+    })
+}

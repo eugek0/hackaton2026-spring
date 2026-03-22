@@ -9,14 +9,15 @@ export const QuestionCard: FC<QuestionCardProps> = ({
     question,
     onClick,
     isActive,
+    onChange,
 }) => {
     return (
         <div
-            onClick={() => onClick(question)}
+            onClick={() => onClick?.(question)}
             className={cn(styles.container, { [styles.isActive]: isActive })}
         >
             <QuestionDescription question={question} />
-            <QuestionAnswer question={question} />
+            <QuestionAnswer question={question} onChange={onChange} />
         </div>
     );
 };

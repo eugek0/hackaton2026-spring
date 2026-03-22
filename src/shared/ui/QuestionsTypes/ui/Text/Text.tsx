@@ -1,16 +1,13 @@
 import type { FC } from "react";
-import type { QuestionI } from "@/shared/types/question.types";
 import styles from "./styles.module.scss";
 import { Input } from "@/shared/shadcn/components/ui/input";
+import type { QuestionRendererProps } from "../../model/types";
 
-export interface TextQuestionProps {
-  question: QuestionI;
-}
-
-export const TextQuestion: FC<TextQuestionProps> = ({ question }) => {
+export const TextQuestion: FC<QuestionRendererProps> = ({ question, onChange }) => {
   return (
     <Input
       className={styles.input}
+      onChange={(e) => onChange?.(e, question)}
       placeholder={question.anwer ?? "Введите ответ"}
     />
   );

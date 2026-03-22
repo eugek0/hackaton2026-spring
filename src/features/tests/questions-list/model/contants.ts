@@ -10,6 +10,7 @@ import {
     Type,
 } from "lucide-react";
 import type { QuestionListItem } from "./types";
+import type { QuestionType } from "@/shared/types/question.types";
 
 export const QUESTION_LIST: QuestionListItem[] = [
     {
@@ -58,3 +59,5 @@ export const QUESTION_LIST: QuestionListItem[] = [
         icon: SlidersHorizontal
     },
 ];
+
+export const QUESTION_WITH_OPTIONS: QuestionType[] = ['multipleChoice', 'singleChoice', 'ratingScale'] 

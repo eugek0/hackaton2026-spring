@@ -1,9 +1,11 @@
 export interface QuestionI {
-  order: number;
+  order?: number;
   text: string;
   type: QuestionType;
   options?: QuestionOptionI[];
   anwer?: string;
+  id: string
+  is_required: boolean
 }
 
 export type QuestionType =
@@ -19,10 +21,12 @@ export type QuestionType =
 
 export interface QuestionOptionI {
   text: string;
+  id: string
   metriks: QuestionMetriksI[];
 }
 
 export interface QuestionMetriksI {
+  id: string;
   text: string;
   value: number;
 }

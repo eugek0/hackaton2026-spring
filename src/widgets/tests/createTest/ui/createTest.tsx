@@ -5,6 +5,8 @@ import { DragDropProvider } from "@dnd-kit/react";
 import { useQuestionStore } from "@/features/tests/questions-list/model/store";
 import { addQuestionSelector } from "@/features/tests/questions-list/model/selector";
 import QuestionSettings from "@/features/tests/questions-list/ui/question-settings/QuestionSettings";
+import SelectedQuestionList from "@/features/tests/questions-list/ui/selected-question-list/SelectedQuestionList";
+import { v4 as uuidv4 } from 'uuid'
 
 const CreateTest = () => {
     const addQuestion = useQuestionStore(addQuestionSelector);
@@ -12,8 +14,9 @@ const CreateTest = () => {
         if (e.operation.target) {
             addQuestion({
                 type: e.operation.source.id,
-                text: "Введите ошибку",
-                order: 1,
+                text: "Введите текст",
+                id: uuidv4(),
+                is_required: false,
             });
         }
     };
@@ -22,7 +25,9 @@ const CreateTest = () => {
             <div className={styles.container}>
                 <QuestionList />
 
-                <DropZone />
+                <DropZone>
+                    <SelectedQuestionList />
+                </DropZone>
 
                 <QuestionSettings />
             </div>

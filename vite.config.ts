@@ -27,7 +27,7 @@ export default defineConfig({
   server: {
     port: 3000,
     proxy: {
-      "/api": "http://192.168.0.202:8080",
+      "/api": "http://192.168.0.175:3001",
     },
   },
 

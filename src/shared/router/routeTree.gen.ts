@@ -13,6 +13,7 @@ import { Route as ProtectedRouteImport } from './../../app/routes/_protected'
 import { Route as NonProtectedRouteImport } from './../../app/routes/_non-protected'
 import { Route as VisitCardIdRouteImport } from './../../app/routes/visit-card/$id'
 import { Route as AuthUserTokenRouteImport } from './../../app/routes/auth-user/$token'
+import { Route as AttemptAttemptIdRouteImport } from './../../app/routes/attempt/$attemptId'
 import { Route as ProtectedSidebarRouteImport } from './../../app/routes/_protected/_sidebar'
 import { Route as ProtectedSidebarIndexRouteImport } from './../../app/routes/_protected/_sidebar/index'
 import { Route as NonProtectedAuthRequestPasswordChangeRouteImport } from './../../app/routes/_non-protected/auth/request-password-change'
@@ -41,6 +42,11 @@ const VisitCardIdRoute = VisitCardIdRouteImport.update({
 const AuthUserTokenRoute = AuthUserTokenRouteImport.update({
   id: '/auth-user/$token',
   path: '/auth-user/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AttemptAttemptIdRoute = AttemptAttemptIdRouteImport.update({
+  id: '/attempt/$attemptId',
+  path: '/attempt/$attemptId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProtectedSidebarRoute = ProtectedSidebarRouteImport.update({
@@ -108,6 +114,7 @@ const NonProtectedAuthChangePasswordActivationRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof ProtectedSidebarIndexRoute
+  '/attempt/$attemptId': typeof AttemptAttemptIdRoute
   '/auth-user/$token': typeof AuthUserTokenRoute
   '/visit-card/$id': typeof VisitCardIdRoute
   '/auth/login': typeof NonProtectedAuthLoginRoute
@@ -122,6 +129,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof ProtectedSidebarIndexRoute
+  '/attempt/$attemptId': typeof AttemptAttemptIdRoute
   '/auth-user/$token': typeof AuthUserTokenRoute
   '/visit-card/$id': typeof VisitCardIdRoute
   '/auth/login': typeof NonProtectedAuthLoginRoute
@@ -139,6 +147,7 @@ export interface FileRoutesById {
   '/_non-protected': typeof NonProtectedRouteWithChildren
   '/_protected': typeof ProtectedRouteWithChildren
   '/_protected/_sidebar': typeof ProtectedSidebarRouteWithChildren
+  '/attempt/$attemptId': typeof AttemptAttemptIdRoute
   '/auth-user/$token': typeof AuthUserTokenRoute
   '/visit-card/$id': typeof VisitCardIdRoute
   '/_non-protected/auth/login': typeof NonProtectedAuthLoginRoute
@@ -156,6 +165,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/attempt/$attemptId'
     | '/auth-user/$token'
     | '/visit-card/$id'
     | '/auth/login'
@@ -170,6 +180,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/attempt/$attemptId'
     | '/auth-user/$token'
     | '/visit-card/$id'
     | '/auth/login'
@@ -186,6 +197,7 @@ export interface FileRouteTypes {
     | '/_non-protected'
     | '/_protected'
     | '/_protected/_sidebar'
+    | '/attempt/$attemptId'
     | '/auth-user/$token'
     | '/visit-card/$id'
     | '/_non-protected/auth/login'
@@ -203,6 +215,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   NonProtectedRoute: typeof NonProtectedRouteWithChildren
   ProtectedRoute: typeof ProtectedRouteWithChildren
+  AttemptAttemptIdRoute: typeof AttemptAttemptIdRoute
   AuthUserTokenRoute: typeof AuthUserTokenRoute
   VisitCardIdRoute: typeof VisitCardIdRoute
 }
@@ -235,6 +248,13 @@ declare module '@tanstack/react-router' {
       path: '/auth-user/$token'
       fullPath: '/auth-user/$token'
       preLoaderRoute: typeof AuthUserTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/attempt/$attemptId': {
+      id: '/attempt/$attemptId'
+      path: '/attempt/$attemptId'
+      fullPath: '/attempt/$attemptId'
+      preLoaderRoute: typeof AttemptAttemptIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_protected/_sidebar': {
@@ -374,6 +394,7 @@ const ProtectedRouteWithChildren = ProtectedRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   NonProtectedRoute: NonProtectedRouteWithChildren,
   ProtectedRoute: ProtectedRouteWithChildren,
+  AttemptAttemptIdRoute: AttemptAttemptIdRoute,
   AuthUserTokenRoute: AuthUserTokenRoute,
   VisitCardIdRoute: VisitCardIdRoute,
 }

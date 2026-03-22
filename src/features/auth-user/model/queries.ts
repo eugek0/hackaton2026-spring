@@ -1,5 +1,10 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { checkGuestLinkMethod, registerGuestMethod } from "./api";
+import {
+  checkGuestLinkMethod,
+  registerGuestMethod,
+  startTestMethod,
+  completeTestMethod,
+} from "./api";
 
 export const useCheckGuestLinkQuery = (token: string) => {
   return useQuery({
@@ -14,5 +19,17 @@ export const useCheckGuestLinkQuery = (token: string) => {
 export const useRegisterGuestMutation = () => {
   return useMutation({
     mutationFn: registerGuestMethod,
+  });
+};
+
+export const useStartTestMutation = () => {
+  return useMutation({
+    mutationFn: startTestMethod,
+  });
+};
+
+export const useCompleteTestMutation = () => {
+  return useMutation({
+    mutationFn: completeTestMethod,
   });
 };

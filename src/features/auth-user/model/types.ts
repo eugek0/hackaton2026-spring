@@ -31,3 +31,28 @@ export interface RegisterGuestResponse {
   CanStart: boolean;
   Message: string;
 }
+
+export interface StartTestPayload {
+  test_id: string;
+}
+
+export interface StartTestResponse {
+  AttemptID: string;
+  TestID: string;
+  Guest: {
+    ID: string;
+    Name: string;
+    Surname: string;
+    Patronymic: string;
+    PhoneNumber: string;
+    Email: string;
+  };
+}
+
+export interface CompleteTestPayload {
+  attempt_id: string;
+}
+
+export interface CompleteTestResponse {
+  message: string;
+}

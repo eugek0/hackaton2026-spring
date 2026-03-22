@@ -1,7 +1,11 @@
-import type { FC } from "react";
-//import { useCheckGuestLinkQuery } from "@/features/auth-user/model/queries";
+import { useState, type FC } from "react";
+import {
+  useCheckGuestLinkQuery,
+  useRegisterGuestMutation,
+  useStartTestMutation,
+} from "@/features/auth-user/model/queries";
 import styles from "./styles.module.scss";
-import { ArrowRight, ShieldCheck } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useForm, Controller, type SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -19,22 +23,42 @@ import {
   AuthUserFormSchema,
   type AuthUserFormValues,
 } from "@/features/auth-user/model/schemas";
+import { useNavigate } from "@tanstack/react-router";
 
 export interface AuthUserPageProps {
   token: string;
 }
 
-export const AuthUserPage: FC<AuthUserPageProps> = ({ token: _token }) => {
-  //   const { data, isLoading, isError } = useCheckGuestLinkQuery(token);
+export const AuthUserPage: FC<AuthUserPageProps> = ({ token }) => {
+  const mockMode = false;
 
-  //   if (isLoading) {
-  //     return <div>Loading...</div>;
-  //   }
-  //   if (isError || !data) {
-  //     return <div>Ссылка недействительна</div>;
-  //   }
-  //   //return <div>{data.Message}</div>;
-  //   return <pre>{JSON.stringify(data, null, 2)}</pre>;
+  const { data, isLoading, isError } = useCheckGuestLinkQuery(token);
+
+  const { mutateAsync: registerGuest, isPending: isRegisterPending } =
+    useRegisterGuestMutation();
+
+  const { mutateAsync: startTest, isPending: isStartPending } =
+    useStartTestMutation();
+
+  const [isAlreadyPassedAfterRegister, setIsAlreadyPassedAfterRegister] =
+    useState(false);
+
+  const [alreadyPassedMessage, setAlreadyPassedMessage] = useState(
+    "Повторное прохождение для этой ссылки недоступно.",
+  );
+
+  const mockedData = {
+    TestID: "4e508f0e-c286-46a4-80e5-6e4383a8e6dd",
+    GuestFound: true,
+    GuestID: "mock-guest-id",
+    CanRegister: false,
+    CanStart: true,
+    AlreadyPassed: false,
+    HasActiveAttempt: false,
+    Message: "guest can start",
+  };
+
+  const currentData = mockMode ? mockedData : data;
 
   const {
     register,
@@ -46,9 +70,128 @@ export const AuthUserPage: FC<AuthUserPageProps> = ({ token: _token }) => {
     defaultValues: AUTH_USER_INITIAL_VALUES,
   });
 
-  const onSubmit: SubmitHandler<AuthUserFormValues> = async (values) => {
-    console.log(values);
+  const navigate = useNavigate();
+
+  const handleStartTest = async (testId: string) => {
+    if (mockMode) {
+      navigate({
+        to: "/attempt/$attemptId",
+        params: { attemptId: "mock-attempt-id" },
+      });
+      return;
+    }
+
+    const startResponse = await startTest({
+      test_id: testId,
+    });
+
+    const attemptId = startResponse.data?.AttemptID;
+
+    if (!attemptId) {
+      return;
+    }
+
+    navigate({
+      to: "/attempt/$attemptId",
+      params: { attemptId },
+    });
   };
+
+  const onSubmit: SubmitHandler<AuthUserFormValues> = async (values) => {
+    const payload = {
+      token,
+      name: values.name,
+      surname: values.surname,
+      patronymic: values.patronymic,
+      phone_number: values.phone_number,
+      email: values.email,
+    };
+
+    if (mockMode) {
+      console.log("mock register payload:", payload);
+      await handleStartTest(mockedData.TestID);
+      return;
+    }
+
+    const registerResponse = await registerGuest(payload);
+
+    if (!registerResponse.data?.CanStart) {
+      setAlreadyPassedMessage(
+        registerResponse.data?.Message ||
+          "Повторное прохождение для этой ссылки недоступно.",
+      );
+      setIsAlreadyPassedAfterRegister(true);
+      return;
+    }
+
+    await handleStartTest(registerResponse.data.TestID);
+  };
+
+  if (!mockMode && isLoading) {
+    return <div>Loading...</div>;
+  }
+
+  if (!mockMode && (isError || !data)) {
+    return <div>Ссылка недействительна</div>;
+  }
+
+  if (!currentData) {
+    return <div>Ссылка недействительна</div>;
+  }
+
+  if (currentData.AlreadyPassed || isAlreadyPassedAfterRegister) {
+    return (
+      <div className={styles.page}>
+        <div className={styles.card}>
+          <h1 className={styles.title}>Тест уже пройден</h1>
+          <p className={styles.description}>{alreadyPassedMessage}</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (currentData.HasActiveAttempt) {
+    return (
+      <div className={styles.page}>
+        <div className={styles.card}>
+          <h1 className={styles.title}>Тест доступен</h1>
+          <p className={styles.description}>
+            У вас есть незавершенная попытка. Вы можете снова перейти к тесту.
+          </p>
+          <Button
+            className={styles.submitButton}
+            type="button"
+            loading={isStartPending}
+            onClick={() => handleStartTest(currentData.TestID)}
+          >
+            Перейти к тесту
+            <ArrowRight className={styles.submitIcon} />
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  if (!currentData.CanRegister && currentData.CanStart) {
+    return (
+      <div className={styles.page}>
+        <div className={styles.card}>
+          <h1 className={styles.title}>Доступ к тесту открыт</h1>
+          <p className={styles.description}>{currentData.Message}</p>
+          <Button
+            className={styles.submitButton}
+            type="button"
+            loading={isStartPending}
+            onClick={() => handleStartTest(currentData.TestID)}
+          >
+            Начать тестирование
+            <ArrowRight className={styles.submitIcon} />
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className={styles.page}>
       <div className={styles.card}>
@@ -143,7 +286,7 @@ export const AuthUserPage: FC<AuthUserPageProps> = ({ token: _token }) => {
                 <div className={styles.agreement}>
                   <Checkbox
                     id="agreement"
-                    checked={field.value}
+                    checked={Boolean(field.value)}
                     onCheckedChange={(checked) =>
                       field.onChange(Boolean(checked))
                     }
@@ -165,7 +308,11 @@ export const AuthUserPage: FC<AuthUserPageProps> = ({ token: _token }) => {
             <FieldError errors={[errors.agreement]} />
           </Field>
 
-          <Button className={styles.submitButton} type="submit">
+          <Button
+            className={styles.submitButton}
+            type="submit"
+            loading={isRegisterPending || isStartPending}
+          >
             Перейти к тестированию
             <ArrowRight className={styles.submitIcon} />
           </Button>

@@ -1,0 +1,40 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.order {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+  color: rgba(243, 247, 244, 0.48);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: rgba(113, 255, 62, 0.08);
+  color: #c7f7bc;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.title {
+  margin: 0;
+  color: #f3f7f4;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+}

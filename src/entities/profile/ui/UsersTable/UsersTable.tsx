@@ -1,4 +1,4 @@
-import { useState, type FC } from "react";
+import type { FC } from "react";
 import {
   flexRender,
   getCoreRowModel,
@@ -16,11 +16,8 @@ import {
 } from "@/shared/shadcn";
 import { COLUMNS } from "./columns";
 import styles from "./styles.module.scss";
-import type { UserForManagement } from "../../model/types";
 
 export const UsersTable: FC = () => {
-  const [selected, setSelected] = useState<string | null>(null);
-
   const { data } = useGetUsersQuery();
 
   const table = useReactTable({
@@ -28,15 +25,6 @@ export const UsersTable: FC = () => {
     columns: COLUMNS,
     getCoreRowModel: getCoreRowModel(),
   });
-
-  const onSelect = (row: UserForManagement) => {
-    if (row.userId === selected) {
-      setSelected(null);
-      return;
-    }
-
-    setSelected(row.userId);
-  };
 
   return (
     <Table>
@@ -62,10 +50,7 @@ export const UsersTable: FC = () => {
         {table.getRowModel().rows?.length ? (
           table.getRowModel().rows.map((row) => (
             <TableRow
-              className={cn(styles["row"], {
-                [styles.selected]: selected === row.original.userId,
-              })}
-              onClick={() => onSelect(row.original)}
+              className={cn(styles["row"])}
               key={row.id}
               data-state={row.getIsSelected() && "selected"}
             >

@@ -1,0 +1,52 @@
+.container {
+    width: 100%;
+    .addMetriksButton {
+        width: 100%;
+    }
+}
+
+.submitButton {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.field {
+    margin-top: 20px;
+}
+
+.metrik {
+    padding: 10px;
+    border-radius: 8px;
+    background-color: var(--muted);
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .metrikText {
+        font-size: 16px;
+    }
+    .optionDescription {
+        font-size: 11px;
+    }
+}
+
+.metActions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    .metrikValueContainer {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        .metrikValue {
+            width: 90px;
+        }
+
+        .metrikValueText {
+            font-size: 13px;
+        }
+    }
+}

@@ -4,12 +4,12 @@ import {
   Button,
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/shared/shadcn";
-import { Ellipsis, FileText } from "lucide-react";
+import { Ellipsis } from "lucide-react";
 import dayjs from "dayjs";
 import { GetProfReport } from "@/features/tests/get-prof-report";
+import { GetClientReport } from "@/features/tests/get-prof-report/ui/GetClientReport/GetClientReport";
 
 export const COLUMNS: ColumnDef<TestResult>[] = [
   {
@@ -31,10 +31,10 @@ export const COLUMNS: ColumnDef<TestResult>[] = [
           <Button icon={<Ellipsis />} size="sm" variant="ghost" />
         </DropdownMenuTrigger>
         <DropdownMenuContent>
-          <DropdownMenuItem icon={<FileText />}>
-            Отчёт для клиента
-          </DropdownMenuItem>
-          <GetProfReport testId={props.row.original.ID} />
+          <GetClientReport report_type="html" />
+          <GetClientReport report_type="docx" />
+          <GetProfReport report_type="html" />
+          <GetProfReport report_type="docx" />
         </DropdownMenuContent>
       </DropdownMenu>
     ),

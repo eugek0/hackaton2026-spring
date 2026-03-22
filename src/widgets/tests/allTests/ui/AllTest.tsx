@@ -10,11 +10,9 @@ const AllTests: FC = () => {
         <div>
             <header className={styles.header}>
                 <h1>Методики и тесты</h1>
-                <Button icon={<Plus />}>
-                    <Link to={`/tests/create/${crypto.randomUUID()}`}>
-                        Создать тест
-                    </Link>
-                </Button>
+                <Link to={`/tests/create/${crypto.randomUUID()}`}>
+                    <Button icon={<Plus />}>Создать тест</Button>
+                </Link>
             </header>
             <AllTestList />
         </div>

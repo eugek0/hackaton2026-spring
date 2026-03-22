@@ -37,14 +37,16 @@ export const AppSidebar: FC = () => {
 
         <SidebarContent>
           <SidebarMenu className={styles.menu}>
-            <SidebarMenuItem>
-              <Link to="/tests">
-                <SidebarMenuButton className={styles.sidebarMenuButton}>
-                  <ListCheck />
-                  <span>Мои Опросники</span>
-                </SidebarMenuButton>
-              </Link>
-            </SidebarMenuItem>
+            {profile?.roles.includes("USER") && (
+              <SidebarMenuItem>
+                <Link to="/tests">
+                  <SidebarMenuButton className={styles.sidebarMenuButton}>
+                    <ListCheck />
+                    <span>Мои Опросники</span>
+                  </SidebarMenuButton>
+                </Link>
+              </SidebarMenuItem>
+            )}
             {profile?.roles.includes("ADMIN") && (
               <SidebarMenuItem>
                 <Link to="/users">

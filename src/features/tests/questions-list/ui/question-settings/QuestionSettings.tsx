@@ -1,6 +1,6 @@
 import type { FC } from "react";
 import styles from "./styles.module.scss";
-import { Eye, Send, SlidersHorizontal } from "lucide-react";
+import { Save, Send, SlidersHorizontal } from "lucide-react";
 import {
     Button,
     Tabs,
@@ -11,17 +11,35 @@ import {
 import PropertiesSettings from "./PropertiesSettings/PropertiesSettings";
 import MetriksSettings from "./MetriksSettings/MetriksSettings";
 import { useQuestionStore } from "../../model/store";
-import { selectedQuestionSelector } from "../../model/selector";
+import {
+    questionListSelector,
+    selectedQuestionSelector,
+    testTitleSelector,
+} from "../../model/selector";
 import { QUESTION_WITH_OPTIONS } from "../../model/contants";
+import { useSaveTestMutation } from "@/entities/test/model/queries";
 
 const QuestionSettings: FC = () => {
     const selectedQuestion = useQuestionStore(selectedQuestionSelector);
+    const questionList = useQuestionStore(questionListSelector);
+    const { mutateAsync, isPending } = useSaveTestMutation();
+    const testTitle = useQuestionStore(testTitleSelector);
+
+    const handleSaveTest = () => {
+        mutateAsync({ questions: questionList, status: "draft", title: testTitle ?? "" });
+    };
+
     return (
         <div className={styles.container}>
             <div className={styles.header}>
                 <div className={styles.buttons}>
-                    <Button icon={<Eye />} variant="secondary">
-                        Предосмотр
+                    <Button
+                        onClick={handleSaveTest}
+                        loading={isPending}
+                        icon={<Save />}
+                        variant="secondary"
+                    >
+                        Сохранить
                     </Button>
                     <Button icon={<Send />}>Опубликовать</Button>
                 </div>
@@ -36,11 +54,7 @@ const QuestionSettings: FC = () => {
                     {selectedQuestion &&
                         QUESTION_WITH_OPTIONS.includes(
                             selectedQuestion?.type,
-                        ) && (
-                            <TabsTrigger value="metriks">
-                                Метрики
-                            </TabsTrigger>
-                        )}
+                        ) && <TabsTrigger value="metriks">Метрики</TabsTrigger>}
                 </TabsList>
                 <TabsContent value="properties">
                     <PropertiesSettings />

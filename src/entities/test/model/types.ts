@@ -1,3 +1,6 @@
+import type { QuestionI } from "@/shared/types/question.types";
+import type { StatusTest } from "@/shared/types/tests.types";
+
 export type GetTestResultsResponse = TestResult[];
 
 export interface TestResult {
@@ -9,4 +12,10 @@ export interface TestResult {
   EndedAt: string;
   StartedAt: string;
   Email: string;
+}
+
+export interface SaveTestMethodPayload {
+  title: string
+  status: StatusTest
+  questions: QuestionI[]
 }

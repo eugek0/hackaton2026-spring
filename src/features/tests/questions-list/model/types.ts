@@ -24,6 +24,7 @@ export type QuestionSearchForm = {
 export interface QuestionState {
     questionList: QuestionI[];
     selectedQuestion: QuestionI | null;
+    testTitle: string | null
 }
 
 export interface QuestionStoreActions {
@@ -41,6 +42,7 @@ export interface QuestionStoreActions {
         data: Partial<QuestionMetriksI>,
     ) => void;
     deleteQuestion: (id: string) => void
+    setTestTitle: (title: string) => void
 }
 
 export interface QuestionStore extends QuestionStoreActions, QuestionState {}

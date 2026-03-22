@@ -1,14 +1,22 @@
-import { useQuery } from "@tanstack/react-query";
-import { getTestResultsMethod } from "./api";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { getTestResultsMethod, saveTestMethod } from "./api";
+import type { SaveTestMethodPayload } from "./types";
 
 export const useGetTestResultsQuery = (id: string) => {
-  return useQuery({
-    queryFn: () => getTestResultsMethod(id),
-    queryKey: ["results", id],
-    select: (data) => data.data,
-    gcTime: 5 * 60_000,
-    staleTime: 60_000,
-    refetchOnWindowFocus: false,
-    retry: false,
-  });
+    return useQuery({
+        queryFn: () => getTestResultsMethod(id),
+        queryKey: ["results", id],
+        select: (data) => data.data,
+        gcTime: 5 * 60_000,
+        staleTime: 60_000,
+        refetchOnWindowFocus: false,
+        retry: false,
+    });
+};
+
+export const useSaveTestMutation = () => {
+    return useMutation({
+        mutationFn: (data: SaveTestMethodPayload) =>
+            saveTestMethod(data),
+    });
 };

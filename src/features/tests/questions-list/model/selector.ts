@@ -22,3 +22,7 @@ export const updateMetricSelector = (state: QuestionStore) =>
     state.updateMetric;
 export const deleteQuestionSelector = (state: QuestionStore) =>
     state.deleteQuestion;
+export const testTitleSelector = (state: QuestionStore) =>
+    state.testTitle;
+export const setTestTitleSelector = (state: QuestionStore) =>
+    state.setTestTitle;

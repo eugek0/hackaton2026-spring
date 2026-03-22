@@ -9,6 +9,7 @@ import type {
 const initialState: QuestionState = {
     questionList: [],
     selectedQuestion: null,
+    testTitle: null,
 };
 
 const questionStore: StateCreator<QuestionStore> = (set) => ({
@@ -205,6 +206,7 @@ const questionStore: StateCreator<QuestionStore> = (set) => ({
                 ),
             };
         }),
+    setTestTitle: (title) => set({ testTitle: title }),
 });
 
 export const useQuestionStore = create<QuestionStore>()(questionStore);

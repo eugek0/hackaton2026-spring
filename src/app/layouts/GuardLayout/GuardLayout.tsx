@@ -2,7 +2,6 @@ import type { FC } from "react";
 import { Navigate, Outlet } from "@tanstack/react-router";
 import { useGetProfileQuery } from "@/entities/profile";
 import { FullscreenLoader } from "@/shared/ui";
-import ChatButton from "@/widgets/ai-assistant/chat/ui/ChatButton/ChatButton";
 
 export interface GuardLayoutProps {
   mode: GuardLayoutMode;
@@ -28,7 +27,6 @@ export const GuardLayout: FC<GuardLayoutProps> = ({ mode }) => {
   return (
     <>
       <Outlet />
-      <ChatButton />
     </>
   );
 };

@@ -1,6 +1,6 @@
 import type { FC } from "react";
 import { Link, Outlet } from "@tanstack/react-router";
-import { Dna, ListCheck, List, Settings } from "lucide-react";
+import { Dna, ListCheck, List } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -29,19 +29,24 @@ export const AppSidebar: FC = () => {
               <Dna className={styles.sidebarLogoIconSvg} />
             </div>
             <h1 className={styles.sidebarLogoTitle}>
-              Проф<span className={styles.sidebarLogoAccent}>ДНК</span>
+              Проф
+              <span className={styles.sidebarLogoAccent}>ДНК</span>
             </h1>
           </div>
         </SidebarHeader>
 
         <SidebarContent>
           <SidebarMenu className={styles.menu}>
-            <SidebarMenuItem>
-              <SidebarMenuButton className={styles.sidebarMenuButton}>
-                <ListCheck />
-                <span>Мои Опросники</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
+            {profile?.roles.includes("USER") && (
+              <SidebarMenuItem>
+                <Link to="/tests">
+                  <SidebarMenuButton className={styles.sidebarMenuButton}>
+                    <ListCheck />
+                    <span>Мои Опросники</span>
+                  </SidebarMenuButton>
+                </Link>
+              </SidebarMenuItem>
+            )}
             {profile?.roles.includes("ADMIN") && (
               <SidebarMenuItem>
                 <Link to="/users">
@@ -52,12 +57,6 @@ export const AppSidebar: FC = () => {
                 </Link>
               </SidebarMenuItem>
             )}
-            <SidebarMenuItem>
-              <SidebarMenuButton className={styles.sidebarMenuButton}>
-                <Settings />
-                <span>Профиль</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
           </SidebarMenu>
         </SidebarContent>
         <SidebarFooter className={styles.sidebarFooter}>

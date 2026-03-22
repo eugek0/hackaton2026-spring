@@ -1,0 +1,30 @@
+.testContainer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    background-color: var(--muted);
+    margin-top: 20px;
+    border-radius: 8px;
+    transition: .3s;
+    cursor: pointer;
+    .actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    &:hover {
+        transform: scale(1.01);
+    }
+}
+
+.badge, .published {
+    padding: 8px;
+    border-radius: 12px;
+    background-color: var(--card);
+}
+
+.published {
+    background-color: oklch(0.82 0.12 135);
+}
